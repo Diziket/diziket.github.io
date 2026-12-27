@@ -374,6 +374,20 @@
 .nav-blur.is-on {
   opacity: 1;
 }
+/* Phones and tablets: a solid frosted bar behind the logo and Menu button, so
+   scrolled content never shows through them. The header's white-with-
+   "difference" content reads as black on it, on light and dark sections. */
+@media (max-width: 960px) {
+  .nav-blur {
+    height: calc(76px + env(safe-area-inset-top, 0px));
+    background: rgb(255 255 255 / 0.96);
+    -webkit-mask: none;
+    mask: none;
+    border-bottom: 1px solid rgb(10 13 26 / 0.06);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+  }
+}
 /* Coloured hover glows would invert under the blend. */
 .site-header .pill:hover {
   box-shadow: none;
