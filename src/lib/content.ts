@@ -198,19 +198,24 @@ export const services: Service[] = [
   },
 ];
 
+// Tools strip on the homepage; icons are the same files the service pages use.
 export const technologies = [
-  "OpenAI",
-  "Claude",
-  "AWS",
-  "Google Cloud",
-  "Kubernetes",
-  "React",
-  "Next.js",
-  "Node.js",
-  "Python",
-  "Kafka",
-  "Postgres",
-  "Flutter",
+  { name: "OpenAI", icon: "/design/98eaa5abee5b.svg" },
+  { name: "Claude", icon: "/design/353856a27535.svg" },
+  { name: "Gemini", icon: "/design/eee094a45cfc.svg" },
+  { name: "Google Cloud", icon: "/design/7b94ff297da7.svg" },
+  { name: "Cloudflare", icon: "/design/d37220f98f65.svg" },
+  { name: "React", icon: "/design/34e16811d11e.svg" },
+  { name: "Next.js", icon: "/design/79b7316818bc.svg" },
+  { name: "Node.js", icon: "/design/5ca5735dab2b.svg" },
+  { name: "Python", icon: "/design/2e27e2ef1cfb.svg" },
+  { name: "PostgreSQL", icon: "/design/50bc117b203a.svg" },
+  { name: "Supabase", icon: "/design/dcf1f20344f2.svg" },
+  { name: "Flutter", icon: "/design/545e637ce87c.svg" },
+  { name: "Shopify", icon: "/design/04a52067f4a9.svg" },
+  { name: "WordPress", icon: "/design/0052e009aafc.svg" },
+  { name: "Figma", icon: "/design/d0fdda97295f.svg" },
+  { name: "Stripe", icon: "/design/4243dc251d8b.svg" },
 ];
 
 export const steps = [

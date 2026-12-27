@@ -55,7 +55,7 @@ export function Work() {
 
   return (
     <section ref={sectionRef} id="work" data-slide data-ground="#ffffff" className="bg-dots">
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-14 px-6 py-[120px]">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-8 px-6 py-16 sm:gap-14 sm:py-[120px]">
         <div className="flex min-w-0 flex-[1_1_340px] flex-col items-start gap-5">
           <h2
             data-reveal="focus"
@@ -112,9 +112,9 @@ export function Work() {
         </div>
 
         {/* The stack. Slot 0 is the front card; slots 1 and 2 peek out behind. */}
-        <div data-reveal="rise" className="min-w-0 flex-[1.6_1_520px]">
+        <div data-reveal="rise" className="order-first min-w-0 flex-[1.6_1_520px] min-[920px]:order-none">
           <div
-            className="wk-stack relative mx-auto w-[min(100%,640px)] pt-14 pb-6"
+            className="wk-stack relative mx-auto w-[min(100%,640px)] pt-14 pb-2 sm:pb-6"
             onMouseEnter={() => setHold(true)}
             onMouseLeave={() => setHold(false)}
           >

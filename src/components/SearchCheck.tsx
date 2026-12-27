@@ -61,6 +61,17 @@ const HOT: number[][] = [
 // Shown before any platform is set up (the check then happens on a call).
 const PLATFORMS = ["Google", "Google Maps", "ChatGPT", "Perplexity", "Gemini"];
 
+// Icons for every platform the check can cover (same files as the service pages).
+const PLATFORM_ICON: Record<string, string> = {
+  Google: "/design/dd5042457f3e.svg",
+  "Google Maps": "/design/f7debd0f93e5.svg",
+  ChatGPT: "/design/98eaa5abee5b.svg",
+  Perplexity: "/design/6c940f6a3e8f.svg",
+  Gemini: "/design/eee094a45cfc.svg",
+  Claude: "/design/353856a27535.svg",
+  Grok: "/design/d0feea6a0701.svg",
+};
+
 function SearchGlyph() {
   return (
     <svg
@@ -215,13 +226,21 @@ export function SearchCheck({ platforms = [] }: { platforms?: string[] }) {
                 ? "Thanks! We’ll go through your results on a free call. Book a time below."
                 : "Free check on"}
             </p>
-            <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-sm text-dk-link">
+            <ul className="m-0 flex list-none flex-wrap gap-2 p-0 text-sm text-dk-link">
               {(live ? platforms : PLATFORMS).map((p) => (
-                <li key={p} className="flex items-center gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 rounded-full bg-brand-bright"
-                  />
+                <li
+                  key={p}
+                  className="flex items-center gap-2 rounded-full border border-navy-line bg-[#0f1630] py-1.5 pr-3.5 pl-1.5"
+                >
+                  {/* White chip so dark logos (ChatGPT, Grok) stay visible on navy. */}
+                  <span aria-hidden="true" className="grid size-6 flex-none place-items-center rounded-full bg-white">
+                    {PLATFORM_ICON[p] ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- small static SVG icons
+                      <img src={PLATFORM_ICON[p]} alt="" width={14} height={14} className="size-3.5" />
+                    ) : (
+                      <span className="size-1.5 rounded-full bg-brand" />
+                    )}
+                  </span>
                   {p}
                 </li>
               ))}

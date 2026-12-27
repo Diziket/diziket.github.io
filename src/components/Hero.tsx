@@ -48,7 +48,7 @@ export function Hero() {
           data-reveal="focus"
           // Size capped so line 2 fits on one line even with the longest word
           // (sized for the old, longer "smarter [icon] automations"; "more [icon] Customers" is narrower).
-          className="m-0 font-display text-[min(13vw,64px)] leading-none font-semibold tracking-[-0.04em] sm:text-[min(clamp(52px,8.8vw,128px),calc((min(100vw,1240px)-48px)/10))]"
+          className="m-0 font-display text-[min(15.5vw,72px)] leading-none font-semibold tracking-[-0.04em] sm:text-[min(clamp(52px,8.8vw,128px),calc((min(100vw,1240px)-48px)/10))]"
         >
           <span aria-hidden="true" className="block">
             We bring you
@@ -63,7 +63,7 @@ export function Hero() {
           </span>
         </h1>
 
-        <p data-reveal="rise" className="m-0 max-w-[600px] text-[19px] leading-[1.6] text-pretty text-muted">
+        <p data-reveal="rise" className="m-0 max-w-[600px] text-[20px] leading-[1.55] sm:text-[19px] sm:leading-[1.6] text-pretty text-muted">
           Custom software, AI systems and digital growth for ambitious businesses, from first idea
           to production.
         </p>

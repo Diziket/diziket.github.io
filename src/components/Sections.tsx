@@ -72,8 +72,8 @@ function ServiceIconSvg({ name }: { name: ServiceIcon }) {
 export function Services() {
   return (
     <section id="services" data-slide className="bg-dots-soft">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-12 px-6 py-[120px]">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-8 px-6 py-16 sm:gap-12 sm:py-[120px]">
+        <div className="flex flex-wrap items-end justify-between gap-4 sm:gap-6">
           <div className="flex max-w-[680px] flex-col gap-3.5">
             <span data-reveal="fade" className={cn(eyebrow, "text-brand")}>
               WHAT WE DO
@@ -136,15 +136,28 @@ export function TechMarquee() {
   return (
     <section aria-label="Technologies we work with" className="bg-dots relative overflow-hidden">
       <div data-reveal="line" aria-hidden="true" className="h-px bg-line-soft" />
-      <div className="marquee-track py-6 font-display text-xl font-medium tracking-[-0.01em] whitespace-nowrap text-subtle">
-        {technologies.map((t) => (
-          <span key={t}>{t}</span>
-        ))}
-        {technologies.map((t) => (
-          <span key={`dup-${t}`} aria-hidden="true">
-            {t}
-          </span>
-        ))}
+      <div className="mask-fade-x py-5 sm:py-6">
+        {/* Two identical groups, each with trailing padding equal to the gap, so -50% loops seamlessly. */}
+        <div className="marquee-track !gap-0">
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              aria-hidden={copy === 1 || undefined}
+              className="m-0 flex flex-none list-none gap-3 p-0 pr-3 sm:gap-3.5 sm:pr-3.5"
+            >
+              {technologies.map((t) => (
+                <li
+                  key={t.name}
+                  className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white px-4 py-2.5 whitespace-nowrap sm:gap-3 sm:px-[22px] sm:py-3"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG icons */}
+                  <img src={t.icon} alt="" width={24} height={24} className="size-5 flex-none sm:size-6" />
+                  <span className="font-display text-[15px] font-semibold tracking-[-0.01em] text-ink sm:text-lg">{t.name}</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
       <div data-reveal="line" aria-hidden="true" className="h-px bg-line-soft" />
     </section>
@@ -154,8 +167,8 @@ export function TechMarquee() {
 export function Stats() {
   return (
     <section className="bg-dots">
-      <div className="mx-auto max-w-[1240px] px-6 pt-[120px]">
-        <div className="grid grid-cols-4 overflow-hidden rounded-2xl border border-line bg-white/40 sm:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] sm:rounded-3xl">
+      <div className="mx-auto max-w-[1240px] px-6 pt-14 sm:pt-[120px]">
+        <div className="grid grid-cols-2 overflow-hidden rounded-3xl border border-line bg-white shadow-[0_12px_32px_-18px_rgba(10,13,26,0.18)] sm:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] sm:bg-white/40 sm:shadow-none">
           {/* Each cell draws a right and bottom border; the -1px margins push the
               outer ones under the container's clipped edge, so only inner dividers
               show at any column count. */}
@@ -163,19 +176,19 @@ export function Stats() {
             <div
               key={s.label}
               data-reveal="rise"
-              className="-mr-px -mb-px flex min-w-0 flex-col gap-1 border-r border-b border-line px-2.5 py-4 sm:gap-1.5 sm:p-8"
+              className="-mr-px -mb-px flex min-w-0 flex-col gap-2 border-r border-b border-line px-5 py-6 sm:gap-1.5 sm:p-8"
             >
               {/* "count" counts up when the value is a single number, e.g. "120+". */}
               <span
                 data-reveal="count"
                 className={cn(
-                  "font-display text-[clamp(20px,6vw,28px)] leading-none font-semibold tracking-[-0.035em] whitespace-nowrap tabular-nums sm:text-6xl",
+                  "font-display text-[40px] leading-none font-semibold tracking-[-0.035em] whitespace-nowrap tabular-nums sm:text-6xl",
                   s.accent && "text-brand",
                 )}
               >
                 {s.value}
               </span>
-              <span className="text-[11px] leading-tight text-muted sm:text-[15px] sm:leading-normal">{s.label}</span>
+              <span className="text-sm leading-snug text-muted sm:text-[15px] sm:leading-normal">{s.label}</span>
             </div>
           ))}
         </div>

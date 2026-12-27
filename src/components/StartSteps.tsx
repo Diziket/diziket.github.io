@@ -63,7 +63,7 @@ const STEPS: { notice: ReactNode; title: string; body: string; note: string }[] 
 export function StartSteps() {
   return (
     <section id="how-you-start" aria-labelledby="start-title" className="bg-dots">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-12 px-6 py-[120px]">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-8 px-6 py-16 sm:gap-12 sm:py-[120px]">
         <div className="flex flex-col items-center gap-3.5 text-center">
           <span data-reveal="fade" className="font-mono text-[13px] tracking-[0.14em] text-brand">
             HOW YOU START
@@ -82,11 +82,11 @@ export function StartSteps() {
             <li
               key={s.title}
               data-reveal="rise"
-              className="card flex flex-col gap-[18px] rounded-3xl border border-line bg-white p-6"
+              className="card flex flex-col gap-3 rounded-3xl border border-line bg-white p-5 sm:gap-[18px] sm:p-6"
             >
               <Notice>{s.notice}</Notice>
               <span className="font-mono text-[13px] tracking-[0.14em] text-brand">STEP {i + 1}</span>
-              <h3 className="m-0 font-display text-[28px] leading-tight font-semibold tracking-[-0.03em]">{s.title}</h3>
+              <h3 className="m-0 font-display text-2xl leading-tight sm:text-[28px] font-semibold tracking-[-0.03em]">{s.title}</h3>
               <p className="m-0 text-base leading-[1.6] text-pretty text-muted">{s.body}</p>
               <span className="mt-auto text-[15px] font-semibold text-brand">{s.note}</span>
             </li>

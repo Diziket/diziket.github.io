@@ -8,7 +8,7 @@ const STAR = "M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7
 /** Google "G" mark, in Google's four colours. */
 function GoogleG() {
   return (
-    <svg viewBox="0 0 48 48" aria-hidden="true" className="size-7 flex-none">
+    <svg viewBox="0 0 48 48" aria-hidden="true" className="size-6 flex-none sm:size-7">
       <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
       <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
       <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
@@ -18,14 +18,14 @@ function GoogleG() {
 }
 
 const PILL =
-  "inline-flex items-center gap-3 rounded-full border border-line bg-white py-2.5 pr-4 pl-3 shadow-[0_6px_20px_-12px_rgba(10,13,26,0.25)]";
+  "inline-flex min-w-0 items-center gap-2.5 rounded-full border border-line bg-white py-2.5 pr-4 pl-3 shadow-[0_6px_20px_-12px_rgba(10,13,26,0.25)] sm:gap-3 sm:py-2.5 sm:pr-4 sm:pl-3";
 
 /** Review-platform pill: icon, small label, a line below; a link with an arrow when href is set. */
 function ProofPill({ href, label, icon, children }: { href: string; label: string; icon: ReactNode; children: ReactNode }) {
   const inner = (
     <>
       {icon}
-      <span className="flex flex-col gap-1 leading-none">{children}</span>
+      <span className="flex min-w-0 flex-1 flex-col gap-1 leading-none">{children}</span>
     </>
   );
   if (!href) {
@@ -44,7 +44,7 @@ function ProofPill({ href, label, icon, children }: { href: string; label: strin
       className={`group ${PILL} transition-colors hover:border-ink`}
     >
       {inner}
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-4 text-ink transition-transform group-hover:translate-x-0.5">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="hidden size-4 flex-none text-ink transition-transform group-hover:translate-x-0.5 sm:block">
         <path d="M1.5 8h13M9 2.5 14.5 8 9 13.5" />
       </svg>
     </a>
@@ -54,7 +54,7 @@ function ProofPill({ href, label, icon, children }: { href: string; label: strin
 /** Trustpilot-style green star tile. */
 function TrustpilotMark() {
   return (
-    <span aria-hidden="true" className="grid size-7 flex-none place-items-center rounded-md bg-[#00B67A]">
+    <span aria-hidden="true" className="grid size-6 flex-none place-items-center rounded-md bg-[#00B67A] sm:size-7">
       <svg viewBox="0 0 20 20" className="size-5 text-white">
         <path fill="currentColor" d={STAR} />
       </svg>
@@ -64,12 +64,13 @@ function TrustpilotMark() {
 
 function ReviewProof() {
   return (
-    <div className="flex flex-wrap gap-3">
+    // Side by side on every screen; on phones each pill takes half the row.
+    <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:gap-3">
       <ProofPill href={site.googleReviewsUrl} label="5 stars on Google Reviews" icon={<GoogleG />}>
-        <small className="text-xs font-medium text-muted">Google Reviews</small>
+        <small className="text-xs font-medium whitespace-nowrap text-muted">Google Reviews</small>
         <span className="flex gap-0.5 text-[#F5A623]">
           {Array.from({ length: 5 }, (_, i) => (
-            <svg key={i} viewBox="0 0 20 20" aria-hidden="true" className="size-3.5">
+            <svg key={i} viewBox="0 0 20 20" aria-hidden="true" className="size-3 sm:size-3.5">
               <path fill="currentColor" d={STAR} />
             </svg>
           ))}
@@ -77,7 +78,7 @@ function ReviewProof() {
       </ProofPill>
       <ProofPill href={site.trustpilotUrl} label="Read our reviews on Trustpilot" icon={<TrustpilotMark />}>
         <small className="text-xs font-medium text-muted">Trustpilot</small>
-        <span className="text-[13px] font-semibold text-ink">Read our reviews</span>
+        <span className="truncate text-[13px] font-semibold text-ink">Read reviews</span>
       </ProofPill>
     </div>
   );
@@ -125,7 +126,7 @@ export function Reviews() {
   const half = Math.ceil(reviews.length / 2);
   return (
     <section id="reviews" aria-labelledby="reviews-title" className="bg-dots overflow-x-clip">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-6 pt-[120px] pb-10">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-6 pt-16 pb-8 sm:pt-[120px] sm:pb-10">
         <div data-reveal="rise" className="flex flex-wrap items-end justify-between gap-4">
           <h2
             id="reviews-title"
@@ -136,7 +137,11 @@ export function Reviews() {
           <ReviewProof />
         </div>
       </div>
-      <div data-reveal="fade" className="rv-rows flex flex-col gap-4 pb-[120px]">
+      {/* Phones: every review in one sliding row. Wider screens: two rows, opposite directions. */}
+      <div data-reveal="fade" className="rv-rows pb-16 sm:hidden">
+        <Row items={reviews} seconds={110} />
+      </div>
+      <div data-reveal="fade" className="rv-rows hidden flex-col gap-4 pb-[120px] sm:flex">
         <Row items={reviews.slice(0, half)} seconds={70} />
         <Row items={reviews.slice(half)} seconds={64} reverse />
       </div>
