@@ -54,8 +54,10 @@ function Clocks() {
               ? new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: c.zone }).format(now)
               : "--:--"}
           </span>
-          {c.city}
-          <span className="max-sm:hidden"> local time</span>
+          <span>
+            {c.city}
+            <span className="max-sm:hidden"> local time</span>
+          </span>
         </li>
       ))}
     </ul>
