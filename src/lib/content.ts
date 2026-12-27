@@ -18,7 +18,7 @@ export const site = {
 export const navLinks = [
   { href: "/services", label: "Services", menu: "services" as const },
   { href: "/portfolio", label: "Work" },
-  { href: "/pricing", label: "Pricing" },
+  // Pricing is hidden from the menu for now; the page still lives at /pricing.
   { href: "/about", label: "About" },
   { href: "/tools", label: "Tools", menu: "tools" as const },
   { href: "/contact", label: "Contact" },
@@ -71,9 +71,10 @@ export const navServiceGroups: { title: string; links: { label: string; href: st
 ];
 
 // Footer "Pages" column.
+// Footer "Pages" column (Pricing hidden for now, like the menu).
 export const footerLinks = [
   { href: "/services", label: "Services" },
-  { href: "/portfolio", label: "Portfolio" },
+  { href: "/portfolio", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
   { href: "/careers", label: "Careers" },

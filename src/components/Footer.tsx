@@ -2,26 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { servicePages, tools } from "@/lib/catalog";
-import { contact, footerLinks, legalLinks, otherFirm, site, socials } from "@/lib/content";
+import { contact, footerLinks, legalLinks, navTools, otherFirm, site, socials } from "@/lib/content";
 import { Wordmark } from "./Logo";
 
 const WORDS = ["LET’S", "TALK"];
 // The footer stays pinned under the page only while it fits the window, so it lists the main services, not all of them.
-/** Shorter names for the narrow two-column footer on phones. */
-const SHORT: Record<string, string> = {
-  "website-design-development": "Websites",
-  "shopify-website-development": "Shopify stores",
-  "search-engine-optimization": "SEO & AI SEO",
-  "social-media-marketing": "Social media ads",
-  "ai-services": "AI & automation",
-};
+/** Footer "Services": the main services, named as in the menu. */
 const FOOTER_SERVICES = [
-  "website-design-development",
-  "shopify-website-development",
-  "search-engine-optimization",
-  "social-media-marketing",
-  "ai-services",
+  { label: "Websites", href: "/services/website-design-development" },
+  { label: "App development", href: "/services/app-development" },
+  { label: "SEO & AI SEO", href: "/services/search-engine-optimization" },
+  { label: "Google Business Profile", href: "/services/google-business-profile" },
+  { label: "Social media marketing", href: "/services/social-media-marketing" },
+  { label: "AI & automation", href: "/services/ai-services" },
 ];
 
 const LABEL = "font-mono text-[11px] sm:text-[12px] tracking-[0.16em] text-subtle";
@@ -202,10 +195,9 @@ export function Footer() {
           <nav aria-label="Services" className="flex flex-col gap-3 sm:gap-4">
             <span className={LABEL}>SERVICES</span>
             <div className="flex flex-col gap-1 text-[14px] sm:gap-1.5 sm:text-[15px]">
-              {FOOTER_SERVICES.map((slug) => servicePages.find((s) => s.slug === slug)!).map((s) => (
-                <Link key={s.slug} href={`/services/${s.slug}`} className="w-fit text-ink/85 transition-colors hover:text-brand">
-                  <span className="sm:hidden">{SHORT[s.slug] ?? s.title}</span>
-                  <span className="max-sm:hidden">{s.title}</span>
+              {FOOTER_SERVICES.map((s) => (
+                <Link key={s.href} href={s.href} className="w-fit text-ink/85 transition-colors hover:text-brand">
+                  {s.label}
                 </Link>
               ))}
               <Link href="/services" className="mt-1 w-fit font-medium text-brand transition-colors hover:text-ink">
@@ -228,9 +220,9 @@ export function Footer() {
             <nav aria-label="Free tools" className="flex flex-col gap-3 sm:gap-4">
               <span className={LABEL}>FREE TOOLS</span>
               <div className="flex flex-col gap-1 text-[14px] sm:gap-1.5 sm:text-[15px]">
-                {tools.map((x) => (
-                  <Link key={x.slug} href={`/tools/${x.slug}`} className="w-fit text-ink/85 transition-colors hover:text-brand">
-                    {x.title}
+                {navTools.map((x) => (
+                  <Link key={x.href} href={x.href} className="w-fit text-ink/85 transition-colors hover:text-brand">
+                    {x.label === "Google Business Profile audit" ? "GMB audit" : x.label}
                   </Link>
                 ))}
               </div>
