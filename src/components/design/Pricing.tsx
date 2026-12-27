@@ -77,7 +77,7 @@ export function PricingPage() {
           <p className="up d2" style={{ margin: "0", maxWidth: "520px", fontSize: "19px", lineHeight: "1.6", color: "#5A6178" }}>
             {"Fixed plans for websites, SEO, social media, ads and design. Need something different? We’ll quote it."}
           </p>{" "}
-          <div className="up d3" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+          <div className="up d3 dz-btns" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <a
               href="#plans"
               style={{
@@ -427,6 +427,7 @@ export function PricingPage() {
             <div
               role="group"
               aria-label="Website type"
+              className="dz-psubs"
               style={{ display: "inline-flex", gap: "4px", padding: "5px", background: "#F1F3F8", borderRadius: "999px" }}
             >
               <button
@@ -7365,7 +7366,7 @@ export function PricingPage() {
               {"A free 30-minute call, then one clear price. If a custom mix suits you better, we’ll quote that instead."}
             </span>{" "}
           </div>{" "}
-          <span style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+          <span className="dz-btns" style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
             <a
               href="#contact"
               style={{

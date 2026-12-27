@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contact } from "@/lib/content";
+import { contact, site } from "@/lib/content";
 
 const PHONE_TEL = contact.phones[0].href.replace("tel:", "");
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://diziket.com").replace(/\/$/, "");
@@ -39,17 +39,9 @@ export function ServiceContact({
             : `Tell us about your business and what you need from ${topic ?? service.toLowerCase()}. We reply ${contact.hours}.`}
         </p>
         <div className="dz-contact-lines">
-          {contact.emails.map((e) => (
-            <a key={e} href={`mailto:${e}`}>
-              {e}
-            </a>
-          ))}
-          {contact.phones.map((p) => (
-            <a key={p.href} href={p.href}>
-              {p.label}
-            </a>
-          ))}
-          <span className="dz-contact-hours">{contact.hours}</span>
+          {/* Just the main email and number here; the rest are on the contact page and in the footer. */}
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={contact.phones[0].href}>{contact.phones[0].label}</a>
         </div>
       </div>
 

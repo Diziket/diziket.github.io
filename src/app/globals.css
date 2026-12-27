@@ -852,7 +852,8 @@ html[data-grounded] .bg-dots-dark[data-ground-off] {
     min-width: 0;
     justify-content: center;
     text-align: center;
-    white-space: nowrap;
+    white-space: normal;
+    line-height: 1.2 !important;
     font-size: min(15px, 3.5vw) !important;
     padding: 15px 10px !important;
     gap: 6px !important;
@@ -950,6 +951,55 @@ html[data-grounded] .bg-dots-dark[data-ground-off] {
     line-height: 1.25;
     padding: 9px 10px;
     border-radius: 14px;
+    text-align: center;
+  }
+  /* Pricing "Starting prices": name left, price + unit right in a fixed
+     column so every row lines up; names stay on one line. */
+  .dz .pidx {
+    gap: 10px !important;
+    padding: 14px 12px !important;
+  }
+  .dz .pidx > span:first-child {
+    font-size: 15px !important;
+    white-space: nowrap;
+  }
+  .dz .pidx > span:last-child {
+    flex: none;
+    justify-content: flex-end;
+  }
+  .dz .pidx > span:last-child > span:first-child {
+    display: none; /* "from": the box is already titled Starting prices */
+  }
+  .dz .pidx > span:last-child > span:nth-child(2) {
+    font-size: 18px !important;
+  }
+  .dz .pidx > span:last-child > span:nth-child(3) {
+    min-width: 56px;
+    font-size: 12px !important;
+  }
+  /* Pricing service tabs: an even two-column grid. */
+  .dz .ptabs {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px !important;
+    justify-content: stretch !important;
+  }
+  .dz .ptab {
+    width: 100%;
+    padding: 11px 8px !important;
+    font-size: 14px !important;
+    text-align: center;
+  }
+  /* Pricing website type switch: three equal segments, centred labels. */
+  .dz .dz-psubs {
+    display: flex !important;
+    width: 100%;
+  }
+  .dz .dz-psubs > .psub {
+    flex: 1 1 0;
+    padding: 10px 6px !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
     text-align: center;
   }
   /* Feature cards size to their own content (desktop rows match heights). */
