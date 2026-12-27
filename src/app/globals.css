@@ -779,13 +779,13 @@ html[data-grounded] .bg-dots-dark[data-ground-off] {
 .dz .dz-native textarea {
   all: revert-layer;
 }
-/* The design's two-column contact forms stack on phones. */
+/* The design's two-column contact forms stack on phones. Style-text selectors list
+   both spellings: server HTML has "a:b", after in-app navigation the browser writes "a: b". */
 @media (max-width: 560px) {
   .dz form[style*="grid-template-columns"] {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
-
 
 /* Project screenshots crop to their frame (About page). */
 .dz .dz-shot {
@@ -794,19 +794,21 @@ html[data-grounded] .bg-dots-dark[data-ground-off] {
 }
 
 /* Design pages on phones: the export was laid out for wide screens. These keep
-   its wider pieces inside the screen. */
+   its wider pieces inside the screen. Hooks are class names (dz-*), not style text. */
 @media (max-width: 640px) {
   /* Feature grids: wide "span 2" cards would add columns past the screen edge. */
   .dz [style*="grid-column:span 2"],
-  .dz [style*="grid-column:span 3"] {
+  .dz [style*="grid-column: span 2"],
+  .dz [style*="grid-column:span 3"],
+  .dz [style*="grid-column: span 3"] {
     grid-column: auto !important;
   }
   /* App development hero: the two phone mockups. */
-  .dz [style*="display:flex;gap:22px;align-items:flex-end"] {
+  .dz .dz-phones {
     zoom: 0.74;
   }
   /* SEO "same details everywhere" listing grid. */
-  .dz [style*="display:grid;grid-template-columns:1fr 1fr;gap:8px"] {
+  .dz .dz-fx2 {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
   }
   .dz .fx-m {
@@ -814,14 +816,253 @@ html[data-grounded] .bg-dots-dark[data-ground-off] {
     font-size: 12px !important;
   }
   /* Graphic design "ads in every size" row of frames. */
-  .dz [style*="display:flex;align-items:flex-end;justify-content:space-between;gap:10px"] {
+  .dz .dz-adsrow {
     zoom: 0.56;
   }
   /* Logo design hero: sketch and wordmark side by side. */
-  .dz [style*="height:360px;display:flex;align-items:center;justify-content:center;gap:26px"] > * {
+  .dz .dz-logohero > * {
     zoom: 0.62;
   }
+
+  /* Hero and "how we work" call-to-action pairs sit side by side. */
+  .dz :has(> .dz-btns) {
+    align-self: stretch;
+  }
+  .dz .dz-btns {
+    width: 100%;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+  }
+  .dz .dz-btns > * {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 15px !important;
+    padding: 15px 12px !important;
+    gap: 8px !important;
+  }
+  /* Hero tags (WordPress, Shopify...) stay on one line, sized to the screen. */
+  .dz .dz-chips {
+    flex-wrap: nowrap !important;
+    gap: 1vw !important;
+  }
+  .dz .dz-chips > * {
+    font-size: 2.6vw !important;
+    padding: 0.4em 0.7em !important;
+  }
+  /* "Built with, and launched on" strip: less air around it. */
+  .dz .dz-built {
+    padding-top: 8px !important;
+    padding-bottom: 32px !important;
+  }
+
+  /* Platform comparison (WordPress / Shopify / Custom): one card after another,
+     each row labelled inside the card instead of by the side column. */
+  .dz .plat-scroll {
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .dz .plat-row {
+    flex-direction: column;
+    min-width: 0 !important;
+    gap: 14px !important;
+    align-items: stretch !important;
+  }
+  .dz .plat-labels {
+    display: none;
+  }
+  .dz .plat-c {
+    flex: none !important;
+    width: 100%;
+    transform: none !important;
+  }
+  .dz .plat-c > div {
+    height: auto !important;
+    padding: 14px 20px !important;
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 6px;
+  }
+  .dz .plat-c > div:first-child {
+    padding-top: 18px !important;
+  }
+  .dz .plat-c > div:last-child {
+    padding-bottom: 20px !important;
+  }
+  .dz .plat-c > div:nth-child(n + 2):not(:last-child)::before {
+    font-family: var(--font-jetbrains), monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #5a6178;
+  }
+  .dz .plat-c > div:nth-child(2)::before { content: "Best for"; }
+  .dz .plat-c > div:nth-child(3)::before { content: "Edit it yourself"; }
+  .dz .plat-c > div:nth-child(4)::before { content: "Sell online"; }
+  .dz .plat-c > div:nth-child(5)::before { content: "Custom features"; }
+  .dz .plat-c > div:nth-child(6)::before { content: "What you get"; }
+  .dz .plat-c > div:nth-child(7)::before { content: "Popular with"; }
+
+  /* FAQ: tighter rows and smaller type. */
+  .dz details {
+    padding: 14px 0 !important;
+  }
+  .dz details > summary {
+    gap: 14px !important;
+  }
+  .dz details > summary > span:first-child {
+    flex-direction: column;
+    gap: 2px !important;
+  }
+  .dz details > summary > span:first-child > span:first-child {
+    font-size: 15px !important;
+  }
+  .dz details > summary > span:first-child > span:nth-child(2) {
+    font-size: 18px !important;
+    line-height: 1.3;
+  }
+  .dz details > summary .plus {
+    font-size: 22px !important;
+  }
+  .dz details > p {
+    margin-top: 8px !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
 }
+
+/* "Let's talk" block at the end of the designed service pages (ServiceContact.tsx). */
+.dz .dz-contact {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(28px, 5vw, 56px);
+  padding: clamp(28px, 6vw, 72px);
+  border-radius: clamp(24px, 3vw, 32px);
+  color: #eef1ff;
+  background-color: #0a0f24;
+  background-image: radial-gradient(rgba(143, 169, 255, 0.12) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+}
+.dz .dz-contact-glow {
+  position: absolute;
+  left: -200px;
+  bottom: -320px;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(31, 79, 224, 0.45), transparent 65%);
+  pointer-events: none;
+}
+.dz .dz-contact-copy {
+  position: relative;
+  flex: 1 1 360px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dz .dz-contact-eyebrow {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #8fa9ff;
+}
+.dz .dz-contact-title {
+  margin: 0;
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 600;
+  font-size: clamp(40px, 5.6vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.dz .dz-contact-lead {
+  margin: 0;
+  max-width: 440px;
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.6;
+  color: #a3abcf;
+}
+.dz .dz-contact-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 500;
+}
+.dz .dz-contact-lines a {
+  width: fit-content;
+  color: #fff;
+}
+.dz .dz-contact-lines a:hover {
+  color: #8fa9ff;
+}
+.dz .dz-contact-card {
+  position: relative;
+  flex: 1 1 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 24px;
+  background: #fff;
+  color: #0a0d1a;
+}
+.dz .dz-contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 17px;
+  transition: transform 0.2s, filter 0.2s;
+}
+.dz .dz-contact-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+.dz .dz-contact-btn.is-wa {
+  background: #25d366;
+  color: #fff;
+}
+.dz .dz-contact-btn.is-call {
+  background: #0a0d1a;
+  color: #fff;
+}
+.dz .dz-contact-ico {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.dz .dz-contact-or {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid #e4e8f1;
+  font-size: 14px;
+  color: #5a6178;
+  text-align: center;
+}
+.dz .dz-contact .dz-contact-link {
+  font-weight: 600;
+  color: #1f4fe0;
+}
+.dz .dz-contact-link:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 900px) {
   /* Work page hero: let the text column shrink to the screen. */
   .dz-work .ghero-g {

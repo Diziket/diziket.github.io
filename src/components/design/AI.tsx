@@ -3,6 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @next/next/no-img-element */
 import { type CSSProperties } from "react";
 import Link from "next/link";
+import { ServiceContact } from "./ServiceContact";
 import { useDC } from "./dc";
 import { Component } from "./AI.logic";
 import "./AI.css";
@@ -5594,147 +5595,7 @@ export function AIPage() {
             </details>
           </div>{" "}
         </section>
-        <div
-          className="dk reveal"
-          style={{
-            backgroundColor: "#0A0F24",
-            backgroundImage: "radial-gradient(rgba(143,169,255,0.12) 1px, transparent 1.4px)",
-            backgroundSize: "28px 28px",
-            borderRadius: "32px",
-            color: "#EEF1FF",
-            padding: "clamp(32px, 6vw, 80px)",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "48px",
-            position: "relative",
-            overflow: "hidden",
-          }}
-        >
-          {" "}
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              width: "640px",
-              height: "640px",
-              left: "-200px",
-              bottom: "-320px",
-              borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(31,79,224,0.45), transparent 65%)",
-            }}
-          />{" "}
-          <div style={{ position: "relative", flex: "1 1 380px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
-            {" "}
-            <span style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: "13px", letterSpacing: "0.14em", color: "#8FA9FF" }}>
-              {"CONTACT"}
-            </span>{" "}
-            <h2
-              style={{
-                margin: "0",
-                fontFamily: "var(--font-inter-tight), sans-serif",
-                fontWeight: "600",
-                fontSize: "clamp(40px, 5.6vw, 76px)",
-                lineHeight: "0.98",
-                letterSpacing: "-0.04em",
-                color: "#FFFFFF",
-              }}
-            >
-              {"Let’s talk."}
-            </h2>{" "}
-            <p style={{ margin: "0", maxWidth: "420px", fontSize: "18px", lineHeight: "1.6", color: "#A3ABCF" }}>
-              {"Tell us which task eats your team’s time. We’ll map two or three ideas that pay for themselves."}
-            </p>{" "}
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "17px" }}>
-              <a href="mailto:support@diziket.com">{"support@diziket.com"}</a>
-              <span style={{ color: "#FFFFFF" }}>{"+91 969 631 5698 · +91 700 775 8360"}</span>
-              <span style={{ color: "#A3ABCF" }}>{"Rohini, New Delhi – 110085 · Mon–Sat, 10 AM–7 PM IST"}</span>
-            </div>{" "}
-          </div>{" "}
-          <form
-            onSubmit={v.sent}
-            style={{
-              position: "relative",
-              flex: "1 1 420px",
-              minWidth: "0",
-              background: "#FFFFFF",
-              borderRadius: "24px",
-              padding: "28px",
-              display: "grid",
-              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-              gap: "14px",
-              color: "#0A0D1A",
-            }}
-          >
-            {" "}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
-              {"Full name"}
-              <input type="text" name="name" autoComplete="name" required />
-            </label>{" "}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
-              {"Email"}
-              <input type="email" name="email" autoComplete="email" required />
-            </label>{" "}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
-              {"Phone (optional)"}
-              <input type="tel" name="phone" autoComplete="tel" placeholder="+91" />
-            </label>{" "}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
-              {"Business and city"}
-              <input type="text" name="business" />
-            </label>{" "}
-            <label
-              style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}
-            >
-              {"What do you need?"}
-              <select name="service" defaultValue={"AI & automation"}>
-                <option>{"New website"}</option>
-                <option>{"Website redesign"}</option>
-                <option>{"App development"}</option>
-                <option>{"UI/UX design"}</option>
-                <option>{"AI & automation"}</option>
-                <option>{"Digital strategy & consulting"}</option>
-                <option>{"Google Ads (SEM & PPC)"}</option>
-                <option>{"SEO & AI SEO"}</option>
-                <option>{"Social media management"}</option>
-                <option>{"Social media marketing"}</option>
-                <option>{"Email marketing"}</option>
-                <option>{"Graphic design"}</option>
-                <option>{"Logo design"}</option>
-                <option>{"Content writing"}</option>
-                <option>{"Free website audit"}</option>
-                <option>{"Not sure yet"}</option>
-              </select>
-            </label>{" "}
-            <label
-              style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}
-            >
-              {"Message"}
-              <textarea name="message" rows={4} />
-            </label>{" "}
-            <button
-              className="pill"
-              type="submit"
-              style={{
-                gridColumn: "1 / -1",
-                font: "600 17px var(--font-inter), sans-serif",
-                color: "#FFFFFF",
-                background: "#1F4FE0",
-                border: "0",
-                borderRadius: "999px",
-                padding: "17px",
-                cursor: "pointer",
-              }}
-            >
-              {v.sendLabel}
-            </button>{" "}
-            <span style={{ gridColumn: "1 / -1", fontSize: "13px", lineHeight: "1.5", color: "#5A6178" }}>
-              {"By sending, you agree we can contact you about your inquiry by phone, WhatsApp or email. "}
-              <a href="#" style={{ color: "#1F4FE0", textDecoration: "underline" }}>
-                {"Privacy policy"}
-              </a>
-            </span>{" "}
-          </form>{" "}
-        </div>{" "}
+        <ServiceContact service={"AI services"} path="/services/ai-services" />{" "}
       </section>{" "}
     </div>
   );

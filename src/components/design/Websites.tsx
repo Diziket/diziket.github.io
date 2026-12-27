@@ -3,6 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @next/next/no-img-element */
 import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
+import { ServiceContact } from "./ServiceContact";
 import { useDC } from "./dc";
 import { Component } from "./Websites.logic";
 import "./Websites.css";
@@ -96,7 +97,7 @@ export function WebsitesPage() {
               }
             </p>{" "}
             <div className="up d3">
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+              <div className="dz-btns" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
                 <Link
                   className="pill"
                   href="/contact"
@@ -132,7 +133,7 @@ export function WebsitesPage() {
                 </a>
               </div>
             </div>{" "}
-            <div className="up d3" style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+            <div className="up d3 dz-chips" style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               <span
                 style={{
                   fontSize: "13px",
@@ -337,7 +338,7 @@ export function WebsitesPage() {
           </div>{" "}
         </div>{" "}
       </section>{" "}
-      <section aria-label="Built with, and launched on" style={{ paddingTop: "56px", paddingBottom: "clamp(40px, 5.63vw, 72px)" }}>
+      <section className="dz-built" aria-label="Built with, and launched on" style={{ paddingTop: "56px", paddingBottom: "clamp(40px, 5.63vw, 72px)" }}>
         {" "}
         <p style={{ margin: "0 0 18px", textAlign: "center", fontSize: "14px", color: "#5A6178" }}>{"Built with, and launched on"}</p>{" "}
         <div
@@ -3044,7 +3045,7 @@ export function WebsitesPage() {
                 {"Four steps, from first call to your site going live."}
               </h2>
             </div>{" "}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+            <div className="dz-btns" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
               <Link
                 className="pill"
                 href="/contact"
@@ -3435,11 +3436,11 @@ export function WebsitesPage() {
                 {"We’ll recommend one on our first call. Here’s how they compare side by side."}
               </p>{" "}
             </div>{" "}
-            <div style={{ overflowX: "auto", margin: "-12px", padding: "12px" }}>
+            <div className="plat-scroll" style={{ overflowX: "auto", margin: "-12px", padding: "12px" }}>
               {" "}
-              <div style={{ display: "flex", gap: "12px", minWidth: "940px", alignItems: "flex-start" }}>
+              <div className="plat-row" style={{ display: "flex", gap: "12px", minWidth: "940px", alignItems: "flex-start" }}>
                 {" "}
-                <div style={{ flex: "0 0 150px" }}>
+                <div className="plat-labels" style={{ flex: "0 0 150px" }}>
                   <div style={{ height: "92px", boxSizing: "border-box", display: "flex", alignItems: "center" }}>
                     <span style={{ fontSize: "14px", fontWeight: "500", color: "#5A6178" }} />
                   </div>
@@ -5018,7 +5019,7 @@ export function WebsitesPage() {
               display: "flex",
               gap: "18px",
               transform: `translateX(${v.indX}px)`,
-              transition: "transform .8s cubic-bezier(.2,.7,.2,1)",
+              transition: v.indSnap ? "none" : "transform .8s cubic-bezier(.2,.7,.2,1)",
             }}
           >
             <Link
@@ -5843,6 +5844,831 @@ export function WebsitesPage() {
                 {"Consultancies and service firms: service pages, case studies and careers that win clients."}
               </p>{" "}
             </Link>
+            {/* Copy of the cards so the loop wraps without a jump; hidden from assistive tech. */}
+            <div aria-hidden="true" style={{ display: "contents" }}>
+<Link
+              className="icard" tabIndex={-1}
+              href="/contact"
+              onMouseEnter={v.acc.p0}
+              onFocus={v.acc.p0}
+              style={{
+                flex: "0 0 280px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+                padding: "14px 14px 20px",
+                borderRadius: "24px",
+                background: "#FFFFFF",
+                border: `1px solid ${v.acc.b0}`,
+                boxShadow: v.acc.s0,
+                transform: `translateY(${v.acc.y0}px)`,
+                color: "#0A0D1A",
+                textDecoration: "none",
+                transition: "transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s, border-color .5s",
+              }}
+            >
+              {" "}
+              <div
+                style={{ position: "relative", overflow: "hidden", borderRadius: "16px", aspectRatio: "408 / 300", background: "#EEF1F6" }}
+              >
+                {" "}
+                <img
+                  src="/design/643826cacebe.jpg"
+                  alt="Real Estate website shown on a laptop"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                    transform: `scale(${v.acc.z0})`,
+                    transition: "transform 1.2s cubic-bezier(.2,.7,.2,1)",
+                  }}
+                />{" "}
+              </div>{" "}
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "0 6px" }}>
+                {" "}
+                <span
+                  style={{
+                    width: "40px",
+                    height: "40px",
+                    flex: "none",
+                    borderRadius: "12px",
+                    background: "#EEF2FE",
+                    color: "#1F4FE0",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 11l9-7 9 7" />
+                    <path d="M5 10v10h14V10" />
+                    <path d="M10 20v-6h4v6" />
+                  </svg>
+                </span>{" "}
+                <span
+                  style={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    fontWeight: "600",
+                    fontSize: "21px",
+                    letterSpacing: "-0.02em",
+                    flex: "1",
+                  }}
+                >
+                  {"Real Estate"}
+                </span>{" "}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "15px",
+                    background: v.acc.ab0,
+                    color: v.acc.af0,
+                    transition: "background .4s, color .4s",
+                  }}
+                >
+                  {"↗"}
+                </span>{" "}
+              </div>{" "}
+              <p style={{ margin: "0", padding: "0 6px", fontSize: "14px", lineHeight: "1.55", color: "#5A6178" }}>
+                {"Property listings with filters, virtual tours and enquiry forms that go straight to your sales team."}
+              </p>{" "}
+            </Link>
+            <Link
+              className="icard" tabIndex={-1}
+              href="/contact"
+              onMouseEnter={v.acc.p1}
+              onFocus={v.acc.p1}
+              style={{
+                flex: "0 0 280px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+                padding: "14px 14px 20px",
+                borderRadius: "24px",
+                background: "#FFFFFF",
+                border: `1px solid ${v.acc.b1}`,
+                boxShadow: v.acc.s1,
+                transform: `translateY(${v.acc.y1}px)`,
+                color: "#0A0D1A",
+                textDecoration: "none",
+                transition: "transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s, border-color .5s",
+              }}
+            >
+              {" "}
+              <div
+                style={{ position: "relative", overflow: "hidden", borderRadius: "16px", aspectRatio: "408 / 300", background: "#EEF1F6" }}
+              >
+                {" "}
+                <img
+                  src="/design/aaf00e31bd16.jpg"
+                  alt="Healthcare website shown on a laptop"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                    transform: `scale(${v.acc.z1})`,
+                    transition: "transform 1.2s cubic-bezier(.2,.7,.2,1)",
+                  }}
+                />{" "}
+              </div>{" "}
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "0 6px" }}>
+                {" "}
+                <span
+                  style={{
+                    width: "40px",
+                    height: "40px",
+                    flex: "none",
+                    borderRadius: "12px",
+                    background: "#E6F7F3",
+                    color: "#0F8F74",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" />
+                    <path d="M9 11h6M12 8v6" />
+                  </svg>
+                </span>{" "}
+                <span
+                  style={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    fontWeight: "600",
+                    fontSize: "21px",
+                    letterSpacing: "-0.02em",
+                    flex: "1",
+                  }}
+                >
+                  {"Healthcare"}
+                </span>{" "}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "15px",
+                    background: v.acc.ab1,
+                    color: v.acc.af1,
+                    transition: "background .4s, color .4s",
+                  }}
+                >
+                  {"↗"}
+                </span>{" "}
+              </div>{" "}
+              <p style={{ margin: "0", padding: "0 6px", fontSize: "14px", lineHeight: "1.55", color: "#5A6178" }}>
+                {"Clinic and hospital sites with doctor profiles, treatment pages and one-tap appointment booking."}
+              </p>{" "}
+            </Link>
+            <Link
+              className="icard" tabIndex={-1}
+              href="/contact"
+              onMouseEnter={v.acc.p2}
+              onFocus={v.acc.p2}
+              style={{
+                flex: "0 0 280px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+                padding: "14px 14px 20px",
+                borderRadius: "24px",
+                background: "#FFFFFF",
+                border: `1px solid ${v.acc.b2}`,
+                boxShadow: v.acc.s2,
+                transform: `translateY(${v.acc.y2}px)`,
+                color: "#0A0D1A",
+                textDecoration: "none",
+                transition: "transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s, border-color .5s",
+              }}
+            >
+              {" "}
+              <div
+                style={{ position: "relative", overflow: "hidden", borderRadius: "16px", aspectRatio: "408 / 300", background: "#EEF1F6" }}
+              >
+                {" "}
+                <img
+                  src="/design/82f3e046384e.jpg"
+                  alt="Education website shown on a laptop"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                    transform: `scale(${v.acc.z2})`,
+                    transition: "transform 1.2s cubic-bezier(.2,.7,.2,1)",
+                  }}
+                />{" "}
+              </div>{" "}
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "0 6px" }}>
+                {" "}
+                <span
+                  style={{
+                    width: "40px",
+                    height: "40px",
+                    flex: "none",
+                    borderRadius: "12px",
+                    background: "#F1ECFE",
+                    color: "#6B46E5",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 9l10-5 10 5-10 5z" />
+                    <path d="M6 11v5c2 2 10 2 12 0v-5" />
+                  </svg>
+                </span>{" "}
+                <span
+                  style={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    fontWeight: "600",
+                    fontSize: "21px",
+                    letterSpacing: "-0.02em",
+                    flex: "1",
+                  }}
+                >
+                  {"Education"}
+                </span>{" "}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "15px",
+                    background: v.acc.ab2,
+                    color: v.acc.af2,
+                    transition: "background .4s, color .4s",
+                  }}
+                >
+                  {"↗"}
+                </span>{" "}
+              </div>{" "}
+              <p style={{ margin: "0", padding: "0 6px", fontSize: "14px", lineHeight: "1.55", color: "#5A6178" }}>
+                {"Schools, coaching centres and course sites with admissions forms and online fee payments."}
+              </p>{" "}
+            </Link>
+            <Link
+              className="icard" tabIndex={-1}
+              href="/contact"
+              onMouseEnter={v.acc.p3}
+              onFocus={v.acc.p3}
+              style={{
+                flex: "0 0 280px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+                padding: "14px 14px 20px",
+                borderRadius: "24px",
+                background: "#FFFFFF",
+                border: `1px solid ${v.acc.b3}`,
+                boxShadow: v.acc.s3,
+                transform: `translateY(${v.acc.y3}px)`,
+                color: "#0A0D1A",
+                textDecoration: "none",
+                transition: "transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s, border-color .5s",
+              }}
+            >
+              {" "}
+              <div
+                style={{ position: "relative", overflow: "hidden", borderRadius: "16px", aspectRatio: "408 / 300", background: "#EEF1F6" }}
+              >
+                {" "}
+                <img
+                  src="/design/d134da9728b2.jpg"
+                  alt="E-commerce website shown on a laptop"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                    transform: `scale(${v.acc.z3})`,
+                    transition: "transform 1.2s cubic-bezier(.2,.7,.2,1)",
+                  }}
+                />{" "}
+              </div>{" "}
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "0 6px" }}>
+                {" "}
+                <span
+                  style={{
+                    width: "40px",
+                    height: "40px",
+                    flex: "none",
+                    borderRadius: "12px",
+                    background: "#FDECEF",
+                    color: "#D6336C",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L21 8H6" />
+                    <circle cx="10" cy="20" r="1.4" />
+                    <circle cx="17" cy="20" r="1.4" />
+                  </svg>
+                </span>{" "}
+                <span
+                  style={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    fontWeight: "600",
+                    fontSize: "21px",
+                    letterSpacing: "-0.02em",
+                    flex: "1",
+                  }}
+                >
+                  {"E-commerce"}
+                </span>{" "}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "15px",
+                    background: v.acc.ab3,
+                    color: v.acc.af3,
+                    transition: "background .4s, color .4s",
+                  }}
+                >
+                  {"↗"}
+                </span>{" "}
+              </div>{" "}
+              <p style={{ margin: "0", padding: "0 6px", fontSize: "14px", lineHeight: "1.55", color: "#5A6178" }}>
+                {"Shopify and custom stores with UPI, cards and COD, built to turn visitors into orders."}
+              </p>{" "}
+            </Link>
+            <Link
+              className="icard" tabIndex={-1}
+              href="/contact"
+              onMouseEnter={v.acc.p4}
+              onFocus={v.acc.p4}
+              style={{
+                flex: "0 0 280px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+                padding: "14px 14px 20px",
+                borderRadius: "24px",
+                background: "#FFFFFF",
+                border: `1px solid ${v.acc.b4}`,
+                boxShadow: v.acc.s4,
+                transform: `translateY(${v.acc.y4}px)`,
+                color: "#0A0D1A",
+                textDecoration: "none",
+                transition: "transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s, border-color .5s",
+              }}
+            >
+              {" "}
+              <div
+                style={{ position: "relative", overflow: "hidden", borderRadius: "16px", aspectRatio: "408 / 300", background: "#EEF1F6" }}
+              >
+                {" "}
+                <img
+                  src="/design/1fc6f29c6880.jpg"
+                  alt="Finance website shown on a laptop"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                    transform: `scale(${v.acc.z4})`,
+                    transition: "transform 1.2s cubic-bezier(.2,.7,.2,1)",
+                  }}
+                />{" "}
+              </div>{" "}
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "0 6px" }}>
+                {" "}
+                <span
+                  style={{
+                    width: "40px",
+                    height: "40px",
+                    flex: "none",
+                    borderRadius: "12px",
+                    background: "#FEF6E7",
+                    color: "#B7791F",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 20h18" />
+                    <path d="M5 20V10M10 20V10M14 20V10M19 20V10" />
+                    <path d="M2 9l10-6 10 6z" />
+                  </svg>
+                </span>{" "}
+                <span
+                  style={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    fontWeight: "600",
+                    fontSize: "21px",
+                    letterSpacing: "-0.02em",
+                    flex: "1",
+                  }}
+                >
+                  {"Finance"}
+                </span>{" "}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "15px",
+                    background: v.acc.ab4,
+                    color: v.acc.af4,
+                    transition: "background .4s, color .4s",
+                  }}
+                >
+                  {"↗"}
+                </span>{" "}
+              </div>{" "}
+              <p style={{ margin: "0", padding: "0 6px", fontSize: "14px", lineHeight: "1.55", color: "#5A6178" }}>
+                {"CA firms, advisors and fintechs: calculators, secure client portals and pages that build trust."}
+              </p>{" "}
+            </Link>
+            <Link
+              className="icard" tabIndex={-1}
+              href="/contact"
+              onMouseEnter={v.acc.p5}
+              onFocus={v.acc.p5}
+              style={{
+                flex: "0 0 280px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+                padding: "14px 14px 20px",
+                borderRadius: "24px",
+                background: "#FFFFFF",
+                border: `1px solid ${v.acc.b5}`,
+                boxShadow: v.acc.s5,
+                transform: `translateY(${v.acc.y5}px)`,
+                color: "#0A0D1A",
+                textDecoration: "none",
+                transition: "transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s, border-color .5s",
+              }}
+            >
+              {" "}
+              <div
+                style={{ position: "relative", overflow: "hidden", borderRadius: "16px", aspectRatio: "408 / 300", background: "#EEF1F6" }}
+              >
+                {" "}
+                <img
+                  src="/design/c841e02eebf3.jpg"
+                  alt="Hospitality website shown on a laptop"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                    transform: `scale(${v.acc.z5})`,
+                    transition: "transform 1.2s cubic-bezier(.2,.7,.2,1)",
+                  }}
+                />{" "}
+              </div>{" "}
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "0 6px" }}>
+                {" "}
+                <span
+                  style={{
+                    width: "40px",
+                    height: "40px",
+                    flex: "none",
+                    borderRadius: "12px",
+                    background: "#FDEEEC",
+                    color: "#C2410C",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 18h18" />
+                    <path d="M5 18a7 7 0 0 1 14 0" />
+                    <path d="M12 8V6" />
+                  </svg>
+                </span>{" "}
+                <span
+                  style={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    fontWeight: "600",
+                    fontSize: "21px",
+                    letterSpacing: "-0.02em",
+                    flex: "1",
+                  }}
+                >
+                  {"Hospitality"}
+                </span>{" "}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "15px",
+                    background: v.acc.ab5,
+                    color: v.acc.af5,
+                    transition: "background .4s, color .4s",
+                  }}
+                >
+                  {"↗"}
+                </span>{" "}
+              </div>{" "}
+              <p style={{ margin: "0", padding: "0 6px", fontSize: "14px", lineHeight: "1.55", color: "#5A6178" }}>
+                {"Hotels, cafés and restaurants with room and table booking, menus and guest reviews."}
+              </p>{" "}
+            </Link>
+            <Link
+              className="icard" tabIndex={-1}
+              href="/contact"
+              onMouseEnter={v.acc.p6}
+              onFocus={v.acc.p6}
+              style={{
+                flex: "0 0 280px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+                padding: "14px 14px 20px",
+                borderRadius: "24px",
+                background: "#FFFFFF",
+                border: `1px solid ${v.acc.b6}`,
+                boxShadow: v.acc.s6,
+                transform: `translateY(${v.acc.y6}px)`,
+                color: "#0A0D1A",
+                textDecoration: "none",
+                transition: "transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s, border-color .5s",
+              }}
+            >
+              {" "}
+              <div
+                style={{ position: "relative", overflow: "hidden", borderRadius: "16px", aspectRatio: "408 / 300", background: "#EEF1F6" }}
+              >
+                {" "}
+                <img
+                  src="/design/158f9ec11386.jpg"
+                  alt="Technology website shown on a laptop"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                    transform: `scale(${v.acc.z6})`,
+                    transition: "transform 1.2s cubic-bezier(.2,.7,.2,1)",
+                  }}
+                />{" "}
+              </div>{" "}
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "0 6px" }}>
+                {" "}
+                <span
+                  style={{
+                    width: "40px",
+                    height: "40px",
+                    flex: "none",
+                    borderRadius: "12px",
+                    background: "#EAF1FE",
+                    color: "#2563EB",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="12" rx="2" />
+                    <path d="M8 20h8M12 16v4" />
+                    <path d="M9 9l-2 1.5L9 12M15 9l2 1.5-2 1.5" />
+                  </svg>
+                </span>{" "}
+                <span
+                  style={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    fontWeight: "600",
+                    fontSize: "21px",
+                    letterSpacing: "-0.02em",
+                    flex: "1",
+                  }}
+                >
+                  {"Technology"}
+                </span>{" "}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "15px",
+                    background: v.acc.ab6,
+                    color: v.acc.af6,
+                    transition: "background .4s, color .4s",
+                  }}
+                >
+                  {"↗"}
+                </span>{" "}
+              </div>{" "}
+              <p style={{ margin: "0", padding: "0 6px", fontSize: "14px", lineHeight: "1.55", color: "#5A6178" }}>
+                {"SaaS and tech companies: product pages, docs, pricing and sign-ups that convert."}
+              </p>{" "}
+            </Link>
+            <Link
+              className="icard" tabIndex={-1}
+              href="/contact"
+              onMouseEnter={v.acc.p7}
+              onFocus={v.acc.p7}
+              style={{
+                flex: "0 0 280px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+                padding: "14px 14px 20px",
+                borderRadius: "24px",
+                background: "#FFFFFF",
+                border: `1px solid ${v.acc.b7}`,
+                boxShadow: v.acc.s7,
+                transform: `translateY(${v.acc.y7}px)`,
+                color: "#0A0D1A",
+                textDecoration: "none",
+                transition: "transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s, border-color .5s",
+              }}
+            >
+              {" "}
+              <div
+                style={{ position: "relative", overflow: "hidden", borderRadius: "16px", aspectRatio: "408 / 300", background: "#EEF1F6" }}
+              >
+                {" "}
+                <img
+                  src="/design/65a711231f49.jpg"
+                  alt="Management website shown on a laptop"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                    transform: `scale(${v.acc.z7})`,
+                    transition: "transform 1.2s cubic-bezier(.2,.7,.2,1)",
+                  }}
+                />{" "}
+              </div>{" "}
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "0 6px" }}>
+                {" "}
+                <span
+                  style={{
+                    width: "40px",
+                    height: "40px",
+                    flex: "none",
+                    borderRadius: "12px",
+                    background: "#E6F6F1",
+                    color: "#0F766E",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="7" width="18" height="13" rx="2" />
+                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    <path d="M3 13h18" />
+                  </svg>
+                </span>{" "}
+                <span
+                  style={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    fontWeight: "600",
+                    fontSize: "21px",
+                    letterSpacing: "-0.02em",
+                    flex: "1",
+                  }}
+                >
+                  {"Management"}
+                </span>{" "}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "15px",
+                    background: v.acc.ab7,
+                    color: v.acc.af7,
+                    transition: "background .4s, color .4s",
+                  }}
+                >
+                  {"↗"}
+                </span>{" "}
+              </div>{" "}
+              <p style={{ margin: "0", padding: "0 6px", fontSize: "14px", lineHeight: "1.55", color: "#5A6178" }}>
+                {"Consultancies and service firms: service pages, case studies and careers that win clients."}
+              </p>{" "}
+            </Link>
+            </div>
           </div>
         </div>{" "}
       </section>{" "}
@@ -6575,147 +7401,7 @@ export function WebsitesPage() {
             </details>
           </div>{" "}
         </section>
-        <div
-          className="dk reveal"
-          style={{
-            backgroundColor: "#0A0F24",
-            backgroundImage: "radial-gradient(rgba(143,169,255,0.12) 1px, transparent 1.4px)",
-            backgroundSize: "28px 28px",
-            borderRadius: "32px",
-            color: "#EEF1FF",
-            padding: "clamp(32px, 6vw, 80px)",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "48px",
-            position: "relative",
-            overflow: "hidden",
-          }}
-        >
-          {" "}
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              width: "640px",
-              height: "640px",
-              left: "-200px",
-              bottom: "-320px",
-              borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(31,79,224,0.45), transparent 65%)",
-            }}
-          />{" "}
-          <div style={{ position: "relative", flex: "1 1 380px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
-            {" "}
-            <span style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: "13px", letterSpacing: "0.14em", color: "#8FA9FF" }}>
-              {"CONTACT"}
-            </span>{" "}
-            <h2
-              style={{
-                margin: "0",
-                fontFamily: "var(--font-inter-tight), sans-serif",
-                fontWeight: "600",
-                fontSize: "clamp(40px, 5.6vw, 76px)",
-                lineHeight: "0.98",
-                letterSpacing: "-0.04em",
-                color: "#FFFFFF",
-              }}
-            >
-              {"Let’s talk."}
-            </h2>{" "}
-            <p style={{ margin: "0", maxWidth: "420px", fontSize: "18px", lineHeight: "1.6", color: "#A3ABCF" }}>
-              {"Tell us about your business. We’ll send a free audit of your current site and an honest plan for the new one."}
-            </p>{" "}
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "17px" }}>
-              <a href="mailto:support@diziket.com">{"support@diziket.com"}</a>
-              <span style={{ color: "#FFFFFF" }}>{"+91 969 631 5698 · +91 700 775 8360"}</span>
-              <span style={{ color: "#A3ABCF" }}>{"Rohini, New Delhi – 110085 · Mon–Sat, 10 AM–7 PM IST"}</span>
-            </div>{" "}
-          </div>{" "}
-          <form
-            onSubmit={v.sent}
-            style={{
-              position: "relative",
-              flex: "1 1 420px",
-              minWidth: "0",
-              background: "#FFFFFF",
-              borderRadius: "24px",
-              padding: "28px",
-              display: "grid",
-              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-              gap: "14px",
-              color: "#0A0D1A",
-            }}
-          >
-            {" "}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
-              {"Full name"}
-              <input type="text" name="name" autoComplete="name" required />
-            </label>{" "}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
-              {"Email"}
-              <input type="email" name="email" autoComplete="email" required />
-            </label>{" "}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
-              {"Phone (optional)"}
-              <input type="tel" name="phone" autoComplete="tel" placeholder="+91" />
-            </label>{" "}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
-              {"Business and city"}
-              <input type="text" name="business" />
-            </label>{" "}
-            <label
-              style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}
-            >
-              {"What do you need?"}
-              <select name="service" defaultValue={"New website"}>
-                <option>{"New website"}</option>
-                <option>{"Website redesign"}</option>
-                <option>{"App development"}</option>
-                <option>{"UI/UX design"}</option>
-                <option>{"AI & automation"}</option>
-                <option>{"Digital strategy & consulting"}</option>
-                <option>{"Google Ads (SEM & PPC)"}</option>
-                <option>{"SEO & AI SEO"}</option>
-                <option>{"Social media management"}</option>
-                <option>{"Social media marketing"}</option>
-                <option>{"Email marketing"}</option>
-                <option>{"Graphic design"}</option>
-                <option>{"Logo design"}</option>
-                <option>{"Content writing"}</option>
-                <option>{"Free website audit"}</option>
-                <option>{"Not sure yet"}</option>
-              </select>
-            </label>{" "}
-            <label
-              style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}
-            >
-              {"Message"}
-              <textarea name="message" rows={4} />
-            </label>{" "}
-            <button
-              className="pill"
-              type="submit"
-              style={{
-                gridColumn: "1 / -1",
-                font: "600 17px var(--font-inter), sans-serif",
-                color: "#FFFFFF",
-                background: "#1F4FE0",
-                border: "0",
-                borderRadius: "999px",
-                padding: "17px",
-                cursor: "pointer",
-              }}
-            >
-              {v.sendLabel}
-            </button>{" "}
-            <span style={{ gridColumn: "1 / -1", fontSize: "13px", lineHeight: "1.5", color: "#5A6178" }}>
-              {"By sending, you agree we can contact you about your inquiry by phone, WhatsApp or email. "}
-              <a href="#" style={{ color: "#1F4FE0", textDecoration: "underline" }}>
-                {"Privacy policy"}
-              </a>
-            </span>{" "}
-          </form>{" "}
-        </div>{" "}
+        <ServiceContact service={"Website design & development"} path="/services/website-design-development" />{" "}
       </section>{" "}
     </div>
   );

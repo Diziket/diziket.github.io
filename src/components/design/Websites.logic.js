@@ -9,14 +9,37 @@ export class Component extends DCLogic {
     this.rm = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!this.rm.matches)
       this.indT = setInterval(() => {
-        if (!this.indHold) this.setState({ ind: (((this.state && this.state.ind) || 0) + 1) % 8 });
+        if (!this.indHold) this.indMove(((this.state && this.state.ind) || 0) + 1);
       }, 3200);
+  }
+  // Industries carousel position. The track holds the 8 cards twice, so it can keep
+  // moving forward; once past the last real card it snaps back by 8 with no animation
+  // (the copy looks identical), which makes the loop seamless.
+  indMove(to) {
+    const N = 8;
+    const unsnap = () => requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ indSnap: false })));
+    if (to < 0) {
+      this.setState({ ind: N, indSnap: true });
+      requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ ind: N - 1, indSnap: false })));
+      return;
+    }
+    this.setState({ ind: Math.min(to, 2 * N - 1), indSnap: false });
+    clearTimeout(this.indWrap);
+    if (to >= N)
+      this.indWrap = setTimeout(() => {
+        const c = this.state.ind || 0;
+        if (c >= N) {
+          this.setState({ ind: c - N, indSnap: true });
+          unsnap();
+        }
+      }, 850);
   }
   componentWillUnmount() {
     clearInterval(this.clock);
     clearInterval(this.rot);
     clearInterval(this.langT);
     clearInterval(this.indT);
+    clearTimeout(this.indWrap);
     if (this.prObs) this.prObs.disconnect();
   }
   renderVals() {
@@ -112,7 +135,8 @@ export class Component extends DCLogic {
       acc["af" + i] = on ? "#FFFFFF" : "#5A6178";
       acc["p" + i] = () => {
         this.indHold = true;
-        if ((this.state.ind || 0) % INDS.length !== i) this.setState({ ind: i });
+        const pos = this.state.ind || 0;
+        if (pos % INDS.length !== i) this.indMove(pos >= INDS.length ? i + INDS.length : i);
       };
     });
     if (!this._prRef)
@@ -149,14 +173,15 @@ export class Component extends DCLogic {
       },
       inds,
       acc,
-      indX: -Math.min(ia, INDS.length - 4) * 298,
+      indX: -(st.ind || 0) * 298,
+      indSnap: !!st.indSnap,
       indPrev: () => {
         this.indHold = true;
-        this.setState({ ind: (ia + INDS.length - 1) % INDS.length });
+        this.indMove((this.state.ind || 0) - 1);
       },
       indNext: () => {
         this.indHold = true;
-        this.setState({ ind: (ia + 1) % INDS.length });
+        this.indMove((this.state.ind || 0) + 1);
       },
       indOut: () => {
         this.indHold = false;
