@@ -141,7 +141,7 @@ export function Reviews() {
       <div data-reveal="fade" className="rv-rows pb-16 sm:hidden">
         <Row items={reviews} seconds={110} />
       </div>
-      <div data-reveal="fade" className="rv-rows hidden flex-col gap-4 pb-[120px] sm:flex">
+      <div data-reveal="fade" className="rv-rows hidden flex-col gap-4 pb-[clamp(64px,9.4vw,120px)] sm:flex">
         <Row items={reviews.slice(0, half)} seconds={70} />
         <Row items={reviews.slice(half)} seconds={64} reverse />
       </div>

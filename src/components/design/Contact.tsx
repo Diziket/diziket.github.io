@@ -27,7 +27,7 @@ export function ContactPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "96px",
+          paddingTop: "clamp(43px, 7.5vw, 96px)",
           display: "flex",
           flexDirection: "column",
           gap: "48px",
@@ -322,7 +322,7 @@ export function ContactPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "72px",
+          paddingTop: "clamp(40px, 5.63vw, 72px)",
         }}
       >
         <div
@@ -495,7 +495,7 @@ export function ContactPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "140px",
+          paddingTop: "clamp(63px, 10.94vw, 140px)",
           display: "flex",
           flexDirection: "column",
           gap: "40px",
@@ -743,7 +743,7 @@ export function ContactPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "120px",
+          paddingTop: "clamp(54px, 9.38vw, 120px)",
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
           gap: "20px",
@@ -1052,7 +1052,7 @@ export function ContactPage() {
           paddingRight: "24px",
           boxSizing: "border-box",
           paddingTop: "0",
-          paddingBottom: "120px",
+          paddingBottom: "clamp(54px, 9.38vw, 120px)",
         }}
       >
         {" "}
@@ -1066,7 +1066,7 @@ export function ContactPage() {
             paddingRight: "24px",
             boxSizing: "border-box",
             paddingTop: "40px",
-            paddingBottom: "120px",
+            paddingBottom: "clamp(54px, 9.38vw, 120px)",
             display: "flex",
             flexDirection: "column",
             gap: "24px",

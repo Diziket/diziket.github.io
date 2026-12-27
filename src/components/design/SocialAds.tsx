@@ -29,7 +29,7 @@ export function SocialAdsPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "96px",
+          paddingTop: "clamp(43px, 7.5vw, 96px)",
           paddingBottom: "40px",
           display: "flex",
           flexWrap: "wrap",
@@ -2626,7 +2626,7 @@ export function SocialAdsPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "120px",
+          paddingTop: "clamp(54px, 9.38vw, 120px)",
           display: "flex",
           flexDirection: "column",
           gap: "40px",
@@ -3470,7 +3470,7 @@ export function SocialAdsPage() {
           </div>
         </div>{" "}
       </section>{" "}
-      <section ref={prRef} className={`pr ${v.prCls}`} style={{ position: "relative", marginTop: "120px" }}>
+      <section ref={prRef} className={`pr ${v.prCls}`} style={{ position: "relative", marginTop: "clamp(54px, 9.38vw, 120px)" }}>
         {" "}
         <div
           className="pr-ov"
@@ -3525,11 +3525,11 @@ export function SocialAdsPage() {
             paddingLeft: "24px",
             paddingRight: "24px",
             boxSizing: "border-box",
-            paddingTop: "140px",
-            paddingBottom: "140px",
+            paddingTop: "clamp(63px, 10.94vw, 140px)",
+            paddingBottom: "clamp(63px, 10.94vw, 140px)",
             display: "flex",
             flexDirection: "column",
-            gap: "64px",
+            gap: "clamp(40px, 5vw, 64px)",
           }}
         >
           {" "}
@@ -3811,7 +3811,7 @@ export function SocialAdsPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "140px",
+          paddingTop: "clamp(63px, 10.94vw, 140px)",
           display: "flex",
           flexDirection: "column",
           gap: "28px",
@@ -4001,7 +4001,7 @@ export function SocialAdsPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "140px",
+          paddingTop: "clamp(63px, 10.94vw, 140px)",
           display: "flex",
           flexDirection: "column",
           gap: "40px",
@@ -4487,7 +4487,7 @@ export function SocialAdsPage() {
           paddingRight: "24px",
           boxSizing: "border-box",
           paddingTop: "0",
-          paddingBottom: "120px",
+          paddingBottom: "clamp(54px, 9.38vw, 120px)",
         }}
       >
         {" "}
@@ -4501,7 +4501,7 @@ export function SocialAdsPage() {
             paddingRight: "24px",
             boxSizing: "border-box",
             paddingTop: "40px",
-            paddingBottom: "120px",
+            paddingBottom: "clamp(54px, 9.38vw, 120px)",
             display: "flex",
             flexDirection: "column",
             gap: "24px",

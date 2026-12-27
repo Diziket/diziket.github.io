@@ -42,7 +42,7 @@ export function Hero() {
             "radial-gradient(circle, rgba(31,79,224,0.14), rgba(14,165,196,0.06) 45%, transparent 70%)",
         }}
       />
-      <div className="relative mx-auto flex max-w-[1240px] flex-col items-center gap-9 px-6 pt-[204px] pb-24 text-center">
+      <div className="relative mx-auto flex max-w-[1240px] flex-col items-center gap-9 px-6 pt-[clamp(150px,16vw,204px)] pb-[clamp(56px,7vw,96px)] text-center">
         <h1
           aria-label={`We bring you more ${heroWords.slice(0, -1).join(", ")} and ${heroWords.at(-1)}`}
           data-reveal="focus"

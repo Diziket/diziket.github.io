@@ -45,12 +45,12 @@ export function WebsitesPage() {
             paddingLeft: "24px",
             paddingRight: "24px",
             boxSizing: "border-box",
-            paddingTop: "112px",
+            paddingTop: "clamp(50px, 8.75vw, 112px)",
             paddingBottom: "40px",
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
-            gap: "64px",
+            gap: "clamp(40px, 5vw, 64px)",
           }}
         >
           {" "}
@@ -337,7 +337,7 @@ export function WebsitesPage() {
           </div>{" "}
         </div>{" "}
       </section>{" "}
-      <section aria-label="Built with, and launched on" style={{ paddingTop: "56px", paddingBottom: "72px" }}>
+      <section aria-label="Built with, and launched on" style={{ paddingTop: "56px", paddingBottom: "clamp(40px, 5.63vw, 72px)" }}>
         {" "}
         <p style={{ margin: "0 0 18px", textAlign: "center", fontSize: "14px", color: "#5A6178" }}>{"Built with, and launched on"}</p>{" "}
         <div
@@ -2703,11 +2703,11 @@ export function WebsitesPage() {
             paddingLeft: "24px",
             paddingRight: "24px",
             boxSizing: "border-box",
-            paddingTop: "140px",
-            paddingBottom: "140px",
+            paddingTop: "clamp(63px, 10.94vw, 140px)",
+            paddingBottom: "clamp(63px, 10.94vw, 140px)",
             display: "flex",
             flexDirection: "column",
-            gap: "64px",
+            gap: "clamp(40px, 5vw, 64px)",
           }}
         >
           {" "}
@@ -3014,8 +3014,8 @@ export function WebsitesPage() {
             paddingLeft: "24px",
             paddingRight: "24px",
             boxSizing: "border-box",
-            paddingTop: "112px",
-            paddingBottom: "112px",
+            paddingTop: "clamp(50px, 8.75vw, 112px)",
+            paddingBottom: "clamp(50px, 8.75vw, 112px)",
             display: "flex",
             flexDirection: "column",
             gap: "44px",
@@ -3382,7 +3382,7 @@ export function WebsitesPage() {
           </div>{" "}
         </div>{" "}
       </section>{" "}
-      <section style={{ padding: "120px 24px 0" }}>
+      <section style={{ padding: "clamp(54px, 9.38vw, 120px) 24px 0" }}>
         {" "}
         <div
           style={{
@@ -4378,7 +4378,7 @@ export function WebsitesPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "120px",
+          paddingTop: "clamp(54px, 9.38vw, 120px)",
           display: "flex",
           flexDirection: "column",
           gap: "40px",
@@ -4916,7 +4916,7 @@ export function WebsitesPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "120px",
+          paddingTop: "clamp(54px, 9.38vw, 120px)",
           display: "flex",
           flexDirection: "column",
           gap: "40px",
@@ -5854,7 +5854,7 @@ export function WebsitesPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "120px",
+          paddingTop: "clamp(54px, 9.38vw, 120px)",
           display: "flex",
           flexWrap: "wrap",
           gap: "24px",
@@ -6315,7 +6315,7 @@ export function WebsitesPage() {
           paddingRight: "24px",
           boxSizing: "border-box",
           paddingTop: "0",
-          paddingBottom: "120px",
+          paddingBottom: "clamp(54px, 9.38vw, 120px)",
         }}
       >
         {" "}
@@ -6329,7 +6329,7 @@ export function WebsitesPage() {
             paddingRight: "24px",
             boxSizing: "border-box",
             paddingTop: "40px",
-            paddingBottom: "120px",
+            paddingBottom: "clamp(54px, 9.38vw, 120px)",
             display: "flex",
             flexDirection: "column",
             gap: "24px",

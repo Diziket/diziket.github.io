@@ -25,7 +25,7 @@ const COMPARE: { topic: string; apart: string; together: string }[] = [
 function Compare() {
   return (
     <section aria-labelledby="compare-title" className="bg-dots">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-12 px-6 py-[clamp(80px,10vw,120px)]">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-12 px-6 py-[clamp(56px,9vw,120px)]">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id="compare-title" data-reveal="focus" className={`${H2} max-w-[640px]`}>
             Why one team beats four suppliers
@@ -81,7 +81,7 @@ function Compare() {
 function HowItRuns() {
   return (
     <section aria-labelledby="runs-title" className="bg-dots-soft">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-14 px-6 py-[clamp(80px,10vw,120px)]">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-14 px-6 py-[clamp(56px,9vw,120px)]">
         <div className="flex flex-col items-center gap-4 text-center">
           <h2 id="runs-title" data-reveal="focus" className={H2}>
             Every service runs the same way
@@ -122,7 +122,7 @@ const FREE_CHECKS = [
 function FreeChecks() {
   return (
     <section aria-labelledby="free-title" className="bg-dots">
-      <div className="mx-auto max-w-[1240px] px-6 pt-[clamp(80px,10vw,120px)] pb-[clamp(56px,7vw,88px)]">
+      <div className="mx-auto max-w-[1240px] px-6 pt-[clamp(56px,9vw,120px)] pb-[clamp(56px,7vw,88px)]">
         <div className="grid gap-10 rounded-[32px] border border-line bg-white p-6 sm:p-10 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
           <div className="flex flex-col gap-4">
             <h2

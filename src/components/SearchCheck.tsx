@@ -162,7 +162,7 @@ export function SearchCheck({ platforms = [] }: { platforms?: string[] }) {
     >
       <SearchWall />
 
-      <div className="relative mx-auto flex min-h-[min(100dvh,860px)] max-w-[1240px] items-center px-6 py-[120px]">
+      <div className="relative mx-auto flex min-h-[min(100dvh,860px)] max-w-[1240px] items-center px-6 py-[clamp(64px,9.4vw,120px)]">
         <div className="flex max-w-[min(640px,100%)] flex-col items-start gap-7 lg:max-w-[52%]">
           <h2
             data-reveal="focus"

@@ -28,7 +28,7 @@ export function PricingPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "96px",
+          paddingTop: "clamp(43px, 7.5vw, 96px)",
           paddingBottom: "20px",
           display: "flex",
           flexWrap: "wrap",
@@ -316,7 +316,7 @@ export function PricingPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "110px",
+          paddingTop: "clamp(50px, 8.59vw, 110px)",
           display: "flex",
           flexDirection: "column",
           gap: "40px",
@@ -7325,7 +7325,7 @@ export function PricingPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "110px",
+          paddingTop: "clamp(50px, 8.59vw, 110px)",
         }}
       >
         {" "}
@@ -7413,7 +7413,7 @@ export function PricingPage() {
           paddingRight: "24px",
           boxSizing: "border-box",
           paddingTop: "0",
-          paddingBottom: "120px",
+          paddingBottom: "clamp(54px, 9.38vw, 120px)",
         }}
       >
         {" "}
@@ -7427,7 +7427,7 @@ export function PricingPage() {
             paddingRight: "24px",
             boxSizing: "border-box",
             paddingTop: "40px",
-            paddingBottom: "120px",
+            paddingBottom: "clamp(54px, 9.38vw, 120px)",
             display: "flex",
             flexDirection: "column",
             gap: "24px",

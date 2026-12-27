@@ -49,7 +49,7 @@ export default function InvoiceCreatorPage() {
           className="blob absolute top-[-240px] left-1/2 -ml-[380px] size-[760px] rounded-full"
           style={{ background: "radial-gradient(circle, rgba(31,79,224,0.13), rgba(14,165,196,0.05) 45%, transparent 70%)" }}
         />
-        <div className="relative mx-auto flex max-w-[1240px] flex-col items-center gap-6 px-6 pt-[clamp(130px,14vw,180px)] pb-[clamp(48px,6vw,72px)] text-center">
+        <div className="relative mx-auto flex max-w-[1240px] flex-col items-center gap-6 px-6 pt-[clamp(112px,14vw,180px)] pb-[clamp(48px,6vw,72px)] text-center">
           <nav aria-label="Breadcrumb" className="text-[15px] text-muted">
             <Link href="/tools" className="text-brand hover:text-ink">
               Free tools
@@ -71,7 +71,7 @@ export default function InvoiceCreatorPage() {
       </section>
 
       <section aria-labelledby="inv-faq-title" className="bg-dots">
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-6 pt-[clamp(80px,10vw,120px)] pb-[clamp(56px,7vw,88px)] lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div className="mx-auto grid max-w-[1240px] gap-10 px-6 pt-[clamp(56px,9vw,120px)] pb-[clamp(56px,7vw,88px)] lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <h2 id="inv-faq-title" className="m-0 font-display text-[clamp(32px,4vw,52px)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance">
             Questions about the invoice generator
           </h2>

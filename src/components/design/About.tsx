@@ -27,8 +27,8 @@ export function AboutPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "112px",
-          paddingBottom: "80px",
+          paddingTop: "clamp(50px, 8.75vw, 112px)",
+          paddingBottom: "clamp(40px, 6.25vw, 80px)",
           display: "flex",
           flexDirection: "column",
           gap: "24px",
@@ -190,8 +190,8 @@ export function AboutPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "112px",
-          paddingBottom: "120px",
+          paddingTop: "clamp(50px, 8.75vw, 112px)",
+          paddingBottom: "clamp(54px, 9.38vw, 120px)",
           display: "flex",
           flexDirection: "column",
           gap: "40px",
@@ -513,7 +513,7 @@ export function AboutPage() {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingBottom: "120px",
+          paddingBottom: "clamp(54px, 9.38vw, 120px)",
         }}
       >
         {" "}

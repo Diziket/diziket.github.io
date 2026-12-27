@@ -28,8 +28,8 @@ export function CheckPage({ children }: { children?: ReactNode }) {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingTop: "112px",
-          paddingBottom: "120px",
+          paddingTop: "clamp(50px, 8.75vw, 112px)",
+          paddingBottom: "clamp(54px, 9.38vw, 120px)",
           display: "flex",
           flexWrap: "wrap",
           gap: "56px",
@@ -84,7 +84,7 @@ export function CheckPage({ children }: { children?: ReactNode }) {
           paddingLeft: "24px",
           paddingRight: "24px",
           boxSizing: "border-box",
-          paddingBottom: "120px",
+          paddingBottom: "clamp(54px, 9.38vw, 120px)",
         }}
       >
         {" "}

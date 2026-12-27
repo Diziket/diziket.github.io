@@ -60,7 +60,7 @@ async function CaseStudy({ params }: Props) {
       </PageHero>
 
       <section className="bg-white">
-        <div className="mx-auto grid max-w-[1240px] gap-12 px-6 pb-[clamp(80px,10vw,130px)] lg:grid-cols-[1.25fr_1fr]">
+        <div className="mx-auto grid max-w-[1240px] gap-12 px-6 pb-[clamp(56px,9vw,130px)] lg:grid-cols-[1.25fr_1fr]">
           {/* The full homepage, scrollable inside a browser frame */}
           <div data-reveal="rise" className="overflow-hidden rounded-[28px] border border-line bg-[#f4f5f8] lg:sticky lg:top-28 lg:self-start">
             <div className="flex items-center gap-1.5 border-b border-line px-4 py-3" aria-hidden="true">

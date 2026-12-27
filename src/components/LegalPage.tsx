@@ -25,7 +25,7 @@ export function LegalPage({ slug }: { slug: string }) {
     <PageShell cta={false}>
       <PageHero eyebrow="Legal" title={page.title} />
       <section className="bg-white">
-        <div className="mx-auto max-w-[1240px] px-6 pb-[clamp(80px,10vw,140px)]">
+        <div className="mx-auto max-w-[1240px] px-6 pb-[clamp(56px,9vw,140px)]">
           {isPlaceholder(raw) ? (
             <p className="m-0 max-w-[640px] rounded-3xl bg-[#f4f5f8] p-7 text-[17px] text-muted">
               This page is being updated. For questions, email <a href="mailto:hello@diziket.com" className="text-brand underline">hello@diziket.com</a>.

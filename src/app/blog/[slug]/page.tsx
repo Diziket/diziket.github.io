@@ -39,7 +39,7 @@ async function PostPage({ params }: Props) {
         lead={p.excerpt}
       />
       <article className="bg-white">
-        <div className="mx-auto max-w-[1240px] px-6 pb-[clamp(80px,10vw,140px)]">
+        <div className="mx-auto max-w-[1240px] px-6 pb-[clamp(56px,9vw,140px)]">
           <Prose source={p.body} />
         </div>
       </article>

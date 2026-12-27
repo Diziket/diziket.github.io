@@ -62,7 +62,7 @@ export function ServicesExplorer() {
           className="blob absolute top-[-260px] right-[-160px] size-[760px] rounded-full"
           style={{ background: "radial-gradient(circle, rgba(31,79,224,0.13), rgba(14,165,196,0.05) 45%, transparent 70%)" }}
         />
-        <div className="relative mx-auto grid max-w-[1240px] items-end gap-12 px-6 pt-[clamp(140px,15vw,190px)] pb-[clamp(64px,8vw,104px)] lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div className="relative mx-auto grid max-w-[1240px] items-end gap-12 px-6 pt-[clamp(112px,15vw,190px)] pb-[clamp(64px,8vw,104px)] lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div className="flex flex-col gap-7">
             <h1
               data-reveal="focus"
@@ -142,7 +142,7 @@ export function ServicesExplorer() {
 
       {/* Every service, grouped, with what's included */}
       <section id="service-list" aria-labelledby="service-list-title" className="bg-dots-soft scroll-mt-20">
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-[clamp(80px,10vw,120px)] lg:grid-cols-[260px_1fr] lg:gap-16">
+        <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-[clamp(56px,9vw,120px)] lg:grid-cols-[260px_1fr] lg:gap-16">
           <aside className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
             <h2
               id="service-list-title"

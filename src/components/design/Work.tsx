@@ -157,7 +157,7 @@ export function WorkPage() {
           </div>{" "}
         </div>{" "}
       </section>{" "}
-      <section id="work" ref={wRef} style={{ paddingTop: "110px", overflow: "hidden" }}>
+      <section id="work" ref={wRef} style={{ paddingTop: "clamp(50px, 8.59vw, 110px)", overflow: "hidden" }}>
         {" "}
         <div
           style={{
@@ -1388,7 +1388,7 @@ export function WorkPage() {
           paddingRight: "24px",
           boxSizing: "border-box",
           paddingTop: "0",
-          paddingBottom: "120px",
+          paddingBottom: "clamp(54px, 9.38vw, 120px)",
         }}
       >
         {" "}
@@ -1402,7 +1402,7 @@ export function WorkPage() {
             paddingRight: "24px",
             boxSizing: "border-box",
             paddingTop: "40px",
-            paddingBottom: "120px",
+            paddingBottom: "clamp(54px, 9.38vw, 120px)",
             display: "flex",
             flexDirection: "column",
             gap: "24px",

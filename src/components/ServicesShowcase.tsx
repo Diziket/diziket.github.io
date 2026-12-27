@@ -130,7 +130,7 @@ export function ServicesShowcase() {
   return (
     <section id="services-detail" data-ground="#f9fafc" aria-labelledby="services-detail-title" className="bg-dots-soft">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd() }} />
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-[clamp(72px,10vw,128px)] px-6 py-[120px]">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-[clamp(56px,10vw,128px)] px-6 py-[clamp(64px,9.4vw,120px)]">
         <div className="flex max-w-[720px] flex-col gap-3.5">
           <span data-reveal="fade" className="font-mono text-[13px] tracking-[0.14em] text-brand">
             OUR SERVICES IN DETAIL

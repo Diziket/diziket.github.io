@@ -84,7 +84,7 @@ async function ServiceDetail({ params }: Props) {
 
       {/* What's included */}
       <section className="bg-white">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-6 pb-[clamp(80px,10vw,130px)]">
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-6 pb-[clamp(56px,9vw,130px)]">
           <h2 data-reveal="focus" className={H2}>
             What’s included
           </h2>
@@ -102,7 +102,7 @@ async function ServiceDetail({ params }: Props) {
 
       {/* How we work */}
       <section className="dk bg-dots-dark bg-navy text-dk-text">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-6 py-[clamp(80px,10vw,130px)]">
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-6 py-[clamp(56px,9vw,130px)]">
           <div className="flex flex-col gap-4">
             <p className="m-0 font-mono text-[13px] tracking-[0.14em] text-dk-link uppercase">How we work</p>
             <h2 data-reveal="focus" className={`${H2} text-white`}>
@@ -123,7 +123,7 @@ async function ServiceDetail({ params }: Props) {
 
       {/* FAQ */}
       <section className="bg-white">
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-[clamp(80px,10vw,130px)] lg:grid-cols-[1fr_1.6fr]">
+        <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-[clamp(56px,9vw,130px)] lg:grid-cols-[1fr_1.6fr]">
           <div className="flex flex-col gap-4">
             <p className={EYEBROW}>Questions</p>
             <h2 data-reveal="focus" className={H2}>
@@ -148,7 +148,7 @@ async function ServiceDetail({ params }: Props) {
 
       {related.length > 0 && (
         <section className="bg-white">
-          <div className="mx-auto flex max-w-[1240px] flex-col gap-8 px-6 pb-[clamp(80px,10vw,130px)]">
+          <div className="mx-auto flex max-w-[1240px] flex-col gap-8 px-6 pb-[clamp(56px,9vw,130px)]">
             <p className={EYEBROW}>Related services</p>
             <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-3">
               {related.map((r) => (

@@ -15,7 +15,7 @@ export default function BlogPage() {
     <PageShell>
       <PageHero eyebrow="News & blogs" title="Ideas to help you grow" lead="Practical guides on SEO, marketing, websites and AI, written by our team." />
       <section className="bg-white">
-        <div className="mx-auto max-w-[1240px] px-6 pb-[clamp(80px,10vw,140px)]">
+        <div className="mx-auto max-w-[1240px] px-6 pb-[clamp(56px,9vw,140px)]">
           {posts.length === 0 ? (
             <p className="m-0 max-w-[640px] rounded-3xl bg-[#f4f5f8] p-7 text-[17px] text-muted">New posts are on their way. Check back soon.</p>
           ) : (

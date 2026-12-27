@@ -37,7 +37,7 @@ export function PageHero({
 }) {
   return (
     <section className={cn("bg-dots-soft relative bg-white", className)}>
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-7 px-6 pt-[clamp(130px,16vw,190px)] pb-[clamp(56px,7vw,96px)]">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-7 px-6 pt-[clamp(112px,15vw,190px)] pb-[clamp(56px,7vw,96px)]">
         <p className="m-0 font-mono text-[13px] tracking-[0.14em] text-brand uppercase">{eyebrow}</p>
         <h1
           data-reveal="focus"
@@ -60,7 +60,7 @@ export function PageHero({
 export function PageLoading() {
   return (
     <section aria-busy="true" className="bg-white">
-      <div className="mx-auto flex max-w-[1240px] animate-pulse flex-col gap-7 px-6 pt-[clamp(130px,16vw,190px)] pb-24">
+      <div className="mx-auto flex max-w-[1240px] animate-pulse flex-col gap-7 px-6 pt-[clamp(112px,15vw,190px)] pb-24">
         <div className="h-4 w-40 rounded-full bg-[#eef0f5]" />
         <div className="h-[clamp(44px,7vw,104px)] w-3/4 rounded-2xl bg-[#eef0f5]" />
         <div className="h-5 w-1/2 rounded-full bg-[#eef0f5]" />
