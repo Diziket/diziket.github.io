@@ -79,7 +79,7 @@ export function SEOPage() {
               "We help Google, Maps and AI assistants like ChatGPT and Gemini find, understand and recommend your business when customers search."
             }
           </p>{" "}
-          <div className="up d3" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+          <div className="up d3 dz-btns" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
               href="/contact"
               style={{

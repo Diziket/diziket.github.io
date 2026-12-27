@@ -834,14 +834,14 @@ html[data-grounded] .bg-dots-dark[data-ground-off] {
     gap: 10px !important;
   }
   .dz .dz-btns > * {
-    flex: 1 1 0;
+    flex: 1 1 auto;
     min-width: 0;
     justify-content: center;
     text-align: center;
     white-space: nowrap;
-    font-size: 15px !important;
-    padding: 15px 12px !important;
-    gap: 8px !important;
+    font-size: min(15px, 3.5vw) !important;
+    padding: 15px 10px !important;
+    gap: 6px !important;
   }
   /* Hero tags (WordPress, Shopify...) stay on one line, sized to the screen. */
   .dz .dz-chips {
@@ -905,6 +905,56 @@ html[data-grounded] .bg-dots-dark[data-ground-off] {
   .dz .plat-c > div:nth-child(5)::before { content: "Custom features"; }
   .dz .plat-c > div:nth-child(6)::before { content: "What you get"; }
   .dz .plat-c > div:nth-child(7)::before { content: "Popular with"; }
+
+  /* App page: the four prototype screens sit 2x2 (no arrows) instead of 3 + 1. */
+  .dz .dz-proto {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    row-gap: 16px !important;
+  }
+  .dz .dz-proto > span {
+    display: none !important;
+  }
+  /* App page "Design only?" card: no stretched empty area around the icons. */
+  .dz .dz-donly {
+    flex: none !important;
+    min-height: 0 !important;
+    padding: 8px 0;
+  }
+  /* Feature cards size to their own content (desktop rows match heights). */
+  .dz .fx-grid {
+    grid-auto-rows: auto !important;
+  }
+  /* Social pages hero: panel + phone keep their desktop proportions, scaled to fit. */
+  .dz .dz-duo {
+    width: 538px;
+    zoom: 0.63;
+    margin: 0 auto;
+  }
+  /* Email "welcome series" flow: steps keep their size and wrap. */
+  .dz .dz-flow4 {
+    flex-wrap: wrap;
+    row-gap: 10px !important;
+  }
+  .dz .dz-flow4 > * {
+    flex: none !important;
+  }
+  /* Graphic design "files you get": label on top, file chips in an even 2-column grid. */
+  .dz .dz-files {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dz .dz-files > strong {
+    grid-column: 1 / -1;
+    margin: 0 0 2px !important;
+  }
+  .dz .dz-files > span {
+    min-width: 0;
+  }
+  .dz .dz-files > span:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
 
   /* FAQ: tighter rows and smaller type. */
   .dz details {
@@ -1063,6 +1113,11 @@ html[data-grounded] .bg-dots-dark[data-ground-off] {
   text-decoration: underline;
 }
 
+@media (max-width: 374px) {
+  .dz .dz-duo {
+    zoom: 0.57;
+  }
+}
 @media (max-width: 900px) {
   /* Work page hero: let the text column shrink to the screen. */
   .dz-work .ghero-g {

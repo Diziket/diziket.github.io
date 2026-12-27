@@ -5982,7 +5982,7 @@ export function AppsPage() {
                   {"Sample app"}
                 </span>
               </span>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+              <div className="dz-proto" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
                 <div
                   className="cc"
                   style={{ "--i": "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" } as CSSProperties}
@@ -7695,7 +7695,7 @@ export function AppsPage() {
             <span style={{ fontSize: "15px", lineHeight: "1.6", color: "#5A6178" }}>
               {"Need screens and a prototype first, to test or raise money? We design those on their own too."}
             </span>{" "}
-            <div style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
+            <div className="dz-donly" style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
               <span style={{ display: "flex", gap: "10px" }}>
                 <img
                   src="/design/d0fdda97295f.svg"

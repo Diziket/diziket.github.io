@@ -2656,7 +2656,7 @@ export function EmailPage() {
           >
             {" "}
             <div style={{ height: "150px", display: "flex", alignItems: "center", position: "relative" }}>
-              <div style={{ width: "100%", display: "flex", alignItems: "center", gap: "8px" }}>
+              <div className="dz-flow4" style={{ width: "100%", display: "flex", alignItems: "center", gap: "8px" }}>
                 <span
                   style={{
                     display: "flex",

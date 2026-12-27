@@ -267,7 +267,7 @@ export function SocialAdsPage() {
               pointerEvents: "none",
             }}
           />{" "}
-          <div style={{ position: "relative", display: "flex", gap: "18px", alignItems: "center", justifyContent: "center" }}>
+          <div className="dz-duo" style={{ position: "relative", display: "flex", gap: "18px", alignItems: "center", justifyContent: "center" }}>
             {" "}
             <div
               style={{

@@ -79,7 +79,7 @@ export function LogoDesignPage() {
               "Three real concepts drawn for your business, refined with you, then delivered as a full kit that looks sharp on a favicon and a signboard."
             }
           </p>{" "}
-          <div className="up d3" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+          <div className="up d3 dz-btns" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
               href="/contact"
               style={{
@@ -3380,8 +3380,9 @@ export function LogoDesignPage() {
                 alignItems: "center",
                 gap: "8px",
                 fontSize: "14px",
-                color: "#C9D0EC",
-                border: "1px solid #26305A",
+                color: "#0A0D1A",
+                background: "#FFFFFF",
+                border: "1px solid #DDE2EC",
                 borderRadius: "999px",
                 padding: "8px 14px",
               }}
@@ -3391,7 +3392,7 @@ export function LogoDesignPage() {
                 width="18"
                 height="18"
                 fill="none"
-                stroke="#22D3EE"
+                stroke="#1F4FE0"
                 strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -3408,8 +3409,9 @@ export function LogoDesignPage() {
                 alignItems: "center",
                 gap: "8px",
                 fontSize: "14px",
-                color: "#C9D0EC",
-                border: "1px solid #26305A",
+                color: "#0A0D1A",
+                background: "#FFFFFF",
+                border: "1px solid #DDE2EC",
                 borderRadius: "999px",
                 padding: "8px 14px",
               }}
@@ -3419,7 +3421,7 @@ export function LogoDesignPage() {
                 width="18"
                 height="18"
                 fill="none"
-                stroke="#22D3EE"
+                stroke="#1F4FE0"
                 strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -3436,8 +3438,9 @@ export function LogoDesignPage() {
                 alignItems: "center",
                 gap: "8px",
                 fontSize: "14px",
-                color: "#C9D0EC",
-                border: "1px solid #26305A",
+                color: "#0A0D1A",
+                background: "#FFFFFF",
+                border: "1px solid #DDE2EC",
                 borderRadius: "999px",
                 padding: "8px 14px",
               }}
@@ -3447,7 +3450,7 @@ export function LogoDesignPage() {
                 width="18"
                 height="18"
                 fill="none"
-                stroke="#22D3EE"
+                stroke="#1F4FE0"
                 strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -3464,8 +3467,9 @@ export function LogoDesignPage() {
                 alignItems: "center",
                 gap: "8px",
                 fontSize: "14px",
-                color: "#C9D0EC",
-                border: "1px solid #26305A",
+                color: "#0A0D1A",
+                background: "#FFFFFF",
+                border: "1px solid #DDE2EC",
                 borderRadius: "999px",
                 padding: "8px 14px",
               }}
@@ -3475,7 +3479,7 @@ export function LogoDesignPage() {
                 width="18"
                 height="18"
                 fill="none"
-                stroke="#22D3EE"
+                stroke="#1F4FE0"
                 strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"

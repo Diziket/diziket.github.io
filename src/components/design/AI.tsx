@@ -80,7 +80,7 @@ export function AIPage() {
               "WhatsApp and website chatbots, assistants that answer from your own documents, and automations that move data between the tools you already use. Built for your business, with a person in charge."
             }
           </p>{" "}
-          <div className="up d3" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+          <div className="up d3 dz-btns" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
               href="/contact"
               style={{

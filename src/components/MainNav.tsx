@@ -195,15 +195,32 @@ function MobileMenu() {
         "menu" in l && l.menu === "services" ? (
           fold(
             l.label,
-            <div className="flex flex-col gap-5 pt-2 pb-4">
+            // Each group is a card: numbered, bold group name; its services indented on a guide line.
+            <div className="flex flex-col gap-2.5 pt-1 pb-4">
+              <Link href="/services" className="flex items-center gap-1.5 py-1 text-[15px] font-semibold text-brand">
+                All services <span aria-hidden="true">→</span>
+              </Link>
               {navServiceGroups.map((g, i) => (
-                <div key={g.title} className="flex flex-col gap-1">
-                  <span className="font-mono text-[12px] tracking-[0.14em] text-subtle uppercase">{groupHead(i, g.title)}</span>
-                  {g.links.map((x) => (
-                    <Link key={x.href} href={x.href} className="py-1 text-[17px] text-ink hover:text-brand">
-                      {x.label}
-                    </Link>
-                  ))}
+                <div key={g.title} className="rounded-2xl border border-line-soft bg-surface px-4 pt-3.5 pb-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="grid size-6 flex-none place-items-center rounded-full bg-brand font-mono text-[11px] font-semibold text-white"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[16px] font-semibold tracking-[-0.01em] text-ink">{g.title}</span>
+                  </div>
+                  <ul className="m-0 mt-2 ml-3 flex list-none flex-col border-l border-line pl-4">
+                    {g.links.map((x) => (
+                      <li key={x.href}>
+                        <Link href={x.href} className="flex items-center justify-between gap-3 py-1.5 text-[15px] text-muted hover:text-brand">
+                          {x.label}
+                          <span aria-hidden="true" className="text-subtle">›</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>,

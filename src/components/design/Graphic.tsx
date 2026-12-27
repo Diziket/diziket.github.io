@@ -80,7 +80,7 @@ export function GraphicPage() {
               "Social posts, thumbnails, menus, brochures, ads and slides, designed around your brand so every piece looks like it came from the same place."
             }
           </p>{" "}
-          <div className="up d3" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+          <div className="up d3 dz-btns" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
               href="/contact"
               style={{
@@ -4206,7 +4206,7 @@ export function GraphicPage() {
           </div>
         </div>
         <div
-          className="reveal"
+          className="reveal dz-files"
           style={{
             display: "flex",
             flexWrap: "wrap",
