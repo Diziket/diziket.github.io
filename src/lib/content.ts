@@ -46,6 +46,7 @@ export const navServiceGroups: { title: string; links: { label: string; href: st
     title: "Search & Performance",
     links: [
       { label: "SEO & AI SEO", href: "/services/search-engine-optimization" },
+      { label: "Google Business Profile", href: "/services/google-business-profile" },
       { label: "SEM & PPC", href: "/services/search-engine-marketing" },
     ],
   },

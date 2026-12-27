@@ -10,8 +10,22 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://diziket.com").rep
  * WhatsApp (message names this service and links its page), call, and the
  * contact page for anyone who'd rather fill a form or ask for a callback.
  */
-export function ServiceContact({ service, path }: { service: string; path: string }) {
-  const text = `Hi Diziket, I'm interested in ${service}. ${SITE_URL}${path}`;
+export function ServiceContact({
+  service,
+  path,
+  general = false,
+  topic,
+}: {
+  service: string;
+  path: string;
+  general?: boolean;
+  /** How the service reads mid-sentence; defaults to the name in lower case. */
+  topic?: string;
+}) {
+  // general: the Services overview, where no single service is picked yet.
+  const text = general
+    ? `Hi Diziket, I'd like to know which of your services fit my business. ${SITE_URL}${path}`
+    : `Hi Diziket, I'm interested in ${service}. ${SITE_URL}${path}`;
   const whatsapp = `${contact.whatsapp}?text=${encodeURIComponent(text)}`;
 
   return (
@@ -21,7 +35,9 @@ export function ServiceContact({ service, path }: { service: string; path: strin
         <span className="dz-contact-eyebrow">CONTACT</span>
         <h2 className="dz-contact-title">Let’s talk.</h2>
         <p className="dz-contact-lead">
-          Tell us about your business and what you need from {service.toLowerCase()}. We reply fast, any time.
+          {general
+            ? "Tell us about your business and we’ll suggest the right mix of services. We reply fast, any time."
+            : `Tell us about your business and what you need from ${topic ?? service.toLowerCase()}. We reply fast, any time.`}
         </p>
         <div className="dz-contact-lines">
           <a href={`mailto:${site.email}`}>{site.email}</a>
