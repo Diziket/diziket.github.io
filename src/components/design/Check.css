@@ -1,0 +1,73 @@
+/* Generated from the design export (Check). Scoped to .dz-check. */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek-ext */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek-ext */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek-ext */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek-ext */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek-ext */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek-ext */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+
+
+.dz-check{margin:0;background:#FFFFFF}
+.dz-check a{color:#1F4FE0;text-decoration:none}.dz-check a:hover{color:#1639B0}
+@keyframes dz-up{from{opacity:0;transform:translateY(24px)}}
+@keyframes dz-swapin{from{opacity:0;transform:translateY(.3em);filter:blur(10px)}}
+@keyframes dz-bob{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-.06em) rotate(-3deg)}}
+@keyframes dz-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes dz-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes dz-grow{from{transform:scaleY(.15)}}
+.dz-check .up{animation:dz-up .9s cubic-bezier(.2,.8,.2,1) both}.dz-check .d1{animation-delay:.1s}.dz-check .d2{animation-delay:.22s}.dz-check .d3{animation-delay:.34s}
+.dz-check .swap{display:inline-flex;align-items:center;gap:.14em;animation:dz-swapin .75s cubic-bezier(.2,.8,.2,1)}
+.dz-check .tile{display:inline-flex;align-items:center;justify-content:center;width:.9em;height:.9em;border-radius:.22em;background:#FFFFFF;border:1px solid #E4E8F1;box-shadow:0 .14em .32em rgba(10,13,26,.14);transform:rotate(-7deg);animation:dz-bob 5s ease-in-out infinite}
+.dz-check .track{display:flex;gap:12px;width:max-content;animation:dz-marquee 60s linear infinite}.dz-check .track.rev{animation-direction:reverse}
+.dz-check .node{animation:dz-pulse 2.4s ease-in-out infinite}.dz-check .bar{transform-origin:bottom;animation:dz-grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+.dz-check .card{transition:transform .35s,border-color .35s,box-shadow .35s}.dz-check .card:hover{transform:translateY(-4px);border-color:#1F4FE0;box-shadow:0 18px 40px rgba(31,79,224,.10)}
+.dz-check .pill{transition:transform .25s,box-shadow .25s}.dz-check .pill:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(31,79,224,.25)}
+.dz-check .nav a{color:#0A0D1A}.dz-check .nav a:hover,.dz-check .nav a.on{color:#1F4FE0}.dz-check .dk a{color:#C9D5FF}.dz-check .dk a:hover{color:#FFFFFF}
+.dz-check details summary{cursor:pointer;list-style:none}.dz-check details summary::-webkit-details-marker{display:none}.dz-check details[open] .plus{transform:rotate(45deg)}.dz-check .plus{transition:transform .3s}
+.dz-check input,.dz-check textarea,.dz-check select{font:inherit;font-size:16px;color:#0A0D1A;background:#FFFFFF;border:1px solid #DDE2EC;border-radius:14px;padding:14px 16px;width:100%;box-sizing:border-box}.dz-check input:focus,.dz-check textarea:focus{outline:2px solid #1F4FE0;outline-offset:1px}
+@supports (animation-timeline: view()){.dz-check .reveal{animation:dz-up linear both;animation-timeline:view();animation-range:entry 0% cover 26%}}
+.dz-check .mnavbar a.mtop{position:relative}.dz-check .mnav{position:relative}.dz-check .mtrig{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:500 16px var(--font-inter),sans-serif;color:#0A0D1A;padding:26px 0;margin:-26px 0}.dz-check .mtrig:hover,.dz-check .mtrig.on,.dz-check .mnav:hover .mtrig,.dz-check .mnav:focus-within .mtrig{color:#1F4FE0}.dz-check .mchev{transition:transform .3s}.dz-check .mnav:hover .mchev,.dz-check .mnav:focus-within .mchev{transform:rotate(180deg)}.dz-check .mtrig:focus-visible{outline:2px solid #1F4FE0;outline-offset:4px;border-radius:4px}.dz-check .drop{position:absolute;left:-28px;top:calc(100% + 22px);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s,visibility 0s .25s}.dz-check .drop::before{content:'';position:absolute;left:0;right:0;top:-24px;height:24px}.dz-check .mnav:hover .drop,.dz-check .mnav:focus-within .drop{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s}.dz-check .drop-in{width:680px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;padding:24px 28px;background:#FFFFFF;border:1px solid #E9ECF3;border-radius:16px;box-shadow:0 24px 48px rgba(10,13,26,0.08)}.dz-check .dg{display:flex;flex-direction:column;gap:2px}.dz-check .dh{font-family: var(--font-jetbrains), monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:#9AA0B4;margin-bottom:6px;white-space:nowrap}.dz-check .dl{font-size:14.5px;font-weight:500;color:#0A0D1A!important;padding:4px 0;transition:color .15s}.dz-check .dl:hover,.dz-check .dl.on{color:#1F4FE0!important}.dz-check .mmob{display:none;position:relative}.dz-check .mmob summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:12px;border:1px solid #E4E8F1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.dz-check .mmob summary::-webkit-details-marker{display:none}.dz-check .mmob summary span{width:18px;height:2px;background:#0A0D1A;border-radius:2px;transition:transform .25s}.dz-check .mmob[open] summary span:first-child{transform:translateY(4px) rotate(45deg)}.dz-check .mmob[open] summary span:last-child{transform:translateY(-4px) rotate(-45deg)}.dz-check .mmob-p{position:fixed;left:12px;right:12px;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:#FFFFFF;border:1px solid #E4E8F1;border-radius:18px;box-shadow:0 24px 48px rgba(10,13,26,0.12);padding:18px 20px;display:flex;flex-direction:column;gap:16px}.dz-check .mobg{display:flex;flex-direction:column}.dz-check .mobg a{padding:7px 0;font-size:16px;font-weight:500;color:#0A0D1A}.dz-check .mobg a.on{color:#1F4FE0}@media (max-width:860px){.dz-check .mmob{display:block}}@media (prefers-reduced-motion: reduce){.dz-check .up,.dz-check .swap,.dz-check .tile,.dz-check .track,.dz-check .node,.dz-check .bar,.dz-check .reveal{animation:none}}
+@media (max-width:860px){.dz-check .navlinks{display:none!important}}
+

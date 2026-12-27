@@ -1,26 +1,830 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens, taken from the "Homepage · Dotted" mockup. */
+@theme {
+  --color-ink: #0a0d1a;
+  --color-muted: #5a6178;
+  --color-subtle: #6b7187; /* 4.8:1 on white (was #8a90a6, 3.2:1) */
+  --color-line: #e4e8f1;
+  --color-line-soft: #eef1f6;
+  --color-line-strong: #dde2ec;
+  --color-surface: #f5f7fb;
+  --color-tint: #e8eefe;
+  --color-brand: #1f4fe0;
+  --color-brand-hover: #1639b0;
+  --color-brand-bright: #4d78ff;
+  --color-teal: #0ea5c4;
+  --color-cyan: #22d3ee;
+  --color-navy: #0a0f24;
+  --color-navy-line: #2a3256;
+  --color-navy-dim: #5a6386;
+  --color-dk-text: #eef1ff;
+  --color-dk-heading: #dde3f5;
+  --color-dk-muted: #a3abcf;
+  --color-dk-link: #c9d5ff;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  /* Visible keyboard focus everywhere (mouse clicks don't show it). */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .dk :focus-visible,
+  .site-header :focus-visible {
+    outline-color: #8fa9ff;
+  }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--color-brand);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--color-brand-hover);
+  }
+  section[id],
+  footer[id] {
+    scroll-margin-top: 80px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Dotted backgrounds */
+.bg-dots {
+  background-color: #fff;
+  background-image: radial-gradient(rgba(10, 13, 26, 0.14) 1px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+/* Services ground: the light surface at 60% over the dotted page, made opaque
+   so sections can slide over each other. */
+.bg-dots-soft {
+  background-color: #f9fafc;
+  background-image: radial-gradient(rgba(10, 13, 26, 0.056) 1px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+.bg-dots-dark {
+  background-color: var(--color-navy);
+  background-image: radial-gradient(rgba(143, 169, 255, 0.1) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+}
+.bg-dots-dark-strong {
+  background-color: var(--color-navy);
+  background-image: radial-gradient(rgba(143, 169, 255, 0.12) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+}
+
+/* Link colours inside light navs and dark sections.
+   In the components layer so text-* utilities on buttons still win. */
+@layer components {
+  .nav a {
+    color: var(--color-ink);
+  }
+  .nav a:hover {
+    color: var(--color-brand);
+  }
+  .dk a {
+    color: var(--color-dk-link);
+  }
+  .dk a:hover {
+    color: #fff;
+  }
+}
+
+/* Keyframes */
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes swapin {
+  from {
+    opacity: 0;
+    transform: translateY(0.32em) scale(0.96);
+    filter: blur(8px);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-7deg);
+  }
+  50% {
+    transform: translateY(-0.06em) rotate(-3deg);
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(48px, -32px) scale(1.08);
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+/* Animation utilities */
+.up {
+  animation: up 0.9s var(--ease-out-soft) both;
+}
+.d1 {
+  animation-delay: 0.1s;
+}
+.d2 {
+  animation-delay: 0.22s;
+}
+.d3 {
+  animation-delay: 0.34s;
+}
+.d4 {
+  animation-delay: 0.46s;
+}
+.swap {
+  animation: swapin 0.75s var(--ease-out-soft);
+}
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.92em;
+  height: 0.92em;
+  border-radius: 0.22em;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 0.14em 0.32em rgba(10, 13, 26, 0.14);
+  transform: rotate(-7deg);
+  animation: bob 5s ease-in-out infinite;
+}
+.blob {
+  animation: drift 16s ease-in-out infinite;
+}
+.node {
+  animation: pulse-soft 2.4s ease-in-out infinite;
+}
+.marquee-logos {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee-logos:hover {
+  animation-play-state: paused;
+}
+.marquee-track {
+  display: flex;
+  gap: 64px;
+  width: max-content;
+  animation: marquee 44s linear infinite;
+}
+.march {
+  animation: march 2.6s linear infinite;
+}
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Interactive states */
+.card {
+  transition:
+    transform 0.35s,
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-brand);
+  box-shadow: 0 18px 40px rgba(31, 79, 224, 0.1);
+}
+.arr {
+  transition:
+    transform 0.35s,
+    color 0.35s;
+}
+.card:hover .arr {
+  transform: rotate(45deg);
+  color: var(--color-brand);
+}
+.pill {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(31, 79, 224, 0.28);
+}
+.stepbtn {
+  transition: opacity 0.6s;
+}
+.stepbtn:hover span,
+.stepbtn-live:hover span {
+  color: #fff !important;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .up,
+  .swap,
+  .tile,
+  .blob,
+  .marquee-track,
+  .marquee-logos,
+  .node,
+  .march {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion system (src/components/motion). Smooth scroll, replaying
+   scroll reveals, section slide-over, button hovers, footer curtain.
+   Hidden states only apply once html.reveal-on is set, so the page is
+   fully visible without JavaScript or with reduced motion.
+   ------------------------------------------------------------------ */
+:root {
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-btn: cubic-bezier(0.5, 0, 0.15, 1);
+}
+
+/* Reveal tiers: focus = headline (fade, blur, short rise), rise = body,
+   fade = small or dense things, unveil = images (clip upward from a slight
+   zoom), line = dividers drawing left to right, count = numbers counting up. */
+.reveal-on [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+.reveal-on [data-reveal]:not(.is-in) {
+  pointer-events: none;
+}
+.reveal-on [data-reveal="focus"] {
+  transform: translate3d(0, 16px, 0);
+  filter: blur(8px);
+}
+.reveal-on [data-reveal="fade"] {
+  transform: none;
+}
+.reveal-on [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s var(--ease-reveal),
+    transform 0.6s var(--ease-reveal);
+  transition-delay: calc(var(--reveal-i, 0) * 60ms);
+}
+.reveal-on [data-reveal="focus"].is-in {
+  filter: blur(0);
+  transition:
+    opacity 0.6s var(--ease-reveal),
+    transform 0.6s var(--ease-reveal),
+    filter 0.6s var(--ease-reveal);
+  transition-delay: calc(var(--reveal-i, 0) * 60ms);
+}
+.reveal-on [data-reveal="fade"].is-in {
+  transition: opacity 0.45s var(--ease-reveal);
+  transition-delay: calc(var(--reveal-i, 0) * 60ms);
+}
+.reveal-on [data-reveal="unveil"] {
+  opacity: 1;
+  transform: scale(1.06);
+  clip-path: inset(100% 0 0 0);
+}
+.reveal-on [data-reveal="unveil"].is-in {
+  transform: none;
+  clip-path: inset(0);
+  transition:
+    clip-path 0.9s var(--ease-reveal),
+    transform 1.2s var(--ease-reveal);
+  transition-delay: calc(var(--reveal-i, 0) * 60ms);
+}
+.reveal-on [data-reveal="line"] {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.reveal-on [data-reveal="line"].is-in {
+  transform: scaleX(1);
+  transition: transform 0.9s var(--ease-reveal);
+  transition-delay: calc(var(--reveal-i, 0) * 60ms);
+}
+.reveal-on [data-reveal="count"] {
+  opacity: 1;
+  transform: none;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 767px) {
+  .reveal-on [data-reveal="focus"]:not(.is-in) {
+    filter: blur(4px);
+  }
+}
+
+/* Nav: transparent bar over a progressive blur. The blur is its own fixed
+   layer under the header, so the header can blend with "difference" against
+   the page. Shown once scrolled. */
+.nav-blur {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: calc(7.5em + env(safe-area-inset-top, 0px));
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  /* Prefixed first: the minifier keeps only the last of the pair, and Chrome
+     needs the unprefixed property. */
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  -webkit-mask: linear-gradient(#000 0%, #000 40%, #0000 100%);
+  mask: linear-gradient(#000 0%, #000 40%, #0000 100%);
+}
+.nav-blur.is-on {
+  opacity: 1;
+}
+/* Coloured hover glows would invert under the blend. */
+.site-header .pill:hover {
+  box-shadow: none;
+}
+
+/* Every section is positioned, so later ones paint over earlier ones in page
+   order while a section above lags behind (the slide-over). */
+main > section {
+  position: relative;
+}
+/* Looping animations pause while their section is off screen
+   (data-offscreen is set by <Motion />). */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Button hover B, "text roll": the label rolls up and a copy rolls in from
+   below while the pill holds still. Used on main actions. */
+.hv-roll .roll {
+  display: block;
+  overflow: hidden;
+  height: 1.2em;
+  line-height: 1.2;
+}
+.hv-roll .roll > span {
+  display: block;
+  transition: transform 0.35s var(--ease-btn);
+}
+.hv-roll .roll > span::after {
+  content: attr(data-t);
+  content: attr(data-t) / "";
+  display: block;
+}
+.hv-roll:hover .roll > span,
+.hv-roll:focus-visible .roll > span {
+  transform: translateY(-50%);
+}
+.hv-roll .roll-icon {
+  transition: transform 0.35s var(--ease-btn);
+}
+.hv-roll:hover .roll-icon {
+  transform: translateX(3px);
+}
+.pill.hv-roll:hover,
+.pill.hv-pass:hover {
+  transform: none;
+}
+
+/* Button hover D, "arrow pass": the arrow slides out right and a fresh
+   one slides in from the left. Used on links that go somewhere. */
+.hv-pass .txt {
+  transition: transform 0.35s var(--ease-btn);
+}
+.hv-pass:hover .txt {
+  transform: translateX(-2px);
+}
+.hv-pass .arw {
+  position: relative;
+  overflow: hidden;
+}
+.hv-pass .arw > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s var(--ease-btn);
+}
+.hv-pass .arw > span + span {
+  transform: translateX(-130%);
+}
+.hv-pass:hover .arw > span:first-child {
+  transform: translateX(130%);
+}
+.hv-pass:hover .arw > span + span {
+  transform: translateX(0);
+}
+/* Down-pointing variant: the arrow drops through instead. */
+.hv-pass.down .arw > span + span {
+  transform: translateY(-130%);
+}
+.hv-pass.down:hover .arw > span:first-child {
+  transform: translateY(130%);
+}
+.hv-pass.down:hover .arw > span + span {
+  transform: translateY(0);
+}
+
+/* Footer curtain: the footer waits under the page and the last section
+   lifts off it. Each wordmark letter rises in turn as it is revealed
+   (--rev goes 0 to 1, set by CurtainFooter). */
+.curtain.is-pinned {
+  position: sticky;
+  bottom: 0;
+}
+.curtain-mark .L {
+  --p: clamp(0, calc((var(--rev, 1) - var(--i, 0) * 0.055) / 0.5), 1);
+  display: inline-block;
+  transform: translateY(calc((1 - var(--p) * (2 - var(--p))) * 110%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-roll .roll > span,
+  .hv-pass .arw > span,
+  .hv-pass .txt {
+    transition: none;
+  }
+  .curtain-mark .L {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Work stack (src/components/Work.tsx). Slot 0 is the front card, slot 1
+   the next project behind it, slot 2 the one that just left, at the back.
+   The front card drops away and settles at the back; its page scrolls on hover.
+------------------------------------------------------------------- */
+.wk-card {
+  --r: 4deg;
+  --y: 0px;
+  --s: 1;
+  --o: 1;
+  transform: translate3d(0, var(--y), 0) rotate(var(--r)) scale(var(--s));
+  opacity: var(--o);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease;
+}
+.wk-card[data-slot="1"] {
+  --r: 2.5deg;
+  --y: -26px;
+  --s: 0.97;
+}
+.wk-card[data-slot="2"],
+.wk-card[data-slot="hidden"] {
+  --r: 1deg;
+  --y: -52px;
+  --s: 0.94;
+}
+.wk-card[data-slot="hidden"] {
+  --o: 0;
+}
+/* The new front card waits a beat so the old one moves first. */
+.wk-card[data-slot="0"] {
+  transition-delay: 0.12s;
+}
+.wk-stack:hover .wk-card[data-slot="0"] {
+  --r: 1.5deg;
+  transition-delay: 0s;
+}
+
+/* The old front card drops down and fades out, then fades back in at
+   the back of the stack. */
+.wk-card.is-leaving {
+  animation: wk-out 1.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes wk-out {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(4deg) scale(1);
+    opacity: 1;
+    z-index: 40;
+  }
+  /* Solid while it starts to drop... */
+  22% {
+    opacity: 1;
+  }
+  /* ...fades out as it leaves, so moving behind the stack is never seen as a cut */
+  45% {
+    transform: translate3d(14%, 36%, 0) rotate(10deg) scale(0.95);
+    opacity: 0;
+    z-index: 40;
+  }
+  46% {
+    opacity: 0;
+    z-index: 1;
+  }
+  /* ...then fades back in as it rises into its back slot. */
+  100% {
+    transform: translate3d(0, var(--y), 0) rotate(var(--r)) scale(var(--s));
+    opacity: var(--o);
+    z-index: 1;
+  }
+}
+
+/* Hovering the front card scrolls its full-page screenshot. The viewport
+   is a size container, so 100cqh is its own height. */
+.wk-view {
+  container-type: size;
+}
+.wk-shot {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wk-stack:hover .wk-card[data-slot="0"] .wk-shot {
+  transform: translate3d(0, calc(-100% + 100cqh), 0);
+  transition: transform var(--scroll-time, 8s) cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-card,
+  .wk-shot {
+    transition: none !important;
+  }
+  .wk-card.is-leaving {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Search wall (src/components/SearchCheck.tsx): columns of searches
+   drifting in opposite directions, fading out toward the copy.
+------------------------------------------------------------------- */
+.search-wall {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28%, #000 88%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 28%, #000 88%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-composite: intersect;
+  height: 150%;
+}
+.search-col {
+  animation: search-up 60s linear infinite;
+  will-change: transform;
+}
+.search-col.is-down {
+  animation-name: search-down;
+}
+@keyframes search-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+@keyframes search-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-col {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reviews (src/components/Reviews.tsx): two rows that scroll on their
+   own, in opposite directions. Hover or keyboard focus pauses them.
+------------------------------------------------------------------- */
+.rv-track {
+  animation: rv-scroll 70s linear infinite;
+  will-change: transform;
+}
+.rv-track.is-reverse {
+  animation-direction: reverse;
+}
+.rv-rows:hover .rv-track,
+.rv-rows:focus-within .rv-track {
+  animation-play-state: paused;
+}
+@keyframes rv-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+/* Reduced motion: no auto-scroll; swipe or scroll the rows by hand instead. */
+@media (prefers-reduced-motion: reduce) {
+  .rv-track {
+    animation: none;
+  }
+  .rv-rows > div {
+    overflow-x: auto;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Ground fade (src/components/motion/GroundFade.tsx): tagged sections
+   share one page colour that crossfades at each handoff.
+------------------------------------------------------------------- */
+html[data-grounded] [data-ground] {
+  background-color: var(--ground);
+  transition: background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Content of a section whose colour isn't the current one steps back. */
+html[data-grounded] [data-ground] > * {
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+html[data-grounded] [data-ground][data-ground-off] > * {
+  opacity: 0.1;
+}
+/* On a light ground, the dark section's own dots would read as noise. */
+html[data-grounded] .bg-dots-dark[data-ground-off] {
+  background-image: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-grounded] [data-ground],
+  html[data-grounded] [data-ground] > * {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Footer stickers (src/components/Footer.tsx): they pop on when the
+   footer comes into view, straighten on hover and can be dragged.
+------------------------------------------------------------------- */
+.stk {
+  position: absolute;
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  translate: var(--dx, 0px) var(--dy, 0px);
+  transform: rotate(var(--rot)) scale(0.4);
+  opacity: 0;
+  filter: drop-shadow(0 8px 14px rgba(10, 13, 26, 0.16));
+  transition:
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease;
+  transition-delay: var(--d, 0s);
+}
+.is-shown .stk {
+  transform: rotate(var(--rot)) scale(1);
+  opacity: 1;
+}
+.is-shown .stk:hover {
+  transform: rotate(calc(var(--rot) * -0.6)) scale(1.08);
+  transition-delay: 0s;
+}
+.stk.is-drag {
+  cursor: grabbing;
+  transition: none;
+}
+/* Glossy sticker face: white die-cut border, gradient, soft top shine. */
+.stk-face {
+  position: relative;
+  overflow: hidden;
+  border: 4px solid #fff;
+  white-space: nowrap;
+}
+.stk-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0%, transparent 38%, transparent 62%, rgba(255, 255, 255, 0.35) 100%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stk,
+  .is-shown .stk:hover {
+    transition: none;
+  }
+}
+
+/* 3D tilt cards (About page founders) */
+.tilt-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+  will-change: transform;
+}
+.tilt-card[data-tilt="on"] {
+  transition: transform 0.12s ease-out, box-shadow 0.4s ease;
+  box-shadow: 0 30px 60px -24px rgb(10 13 26 / 0.35);
+}
+.tilt-card .tilt-pop {
+  transform: translateZ(40px);
+}
+.tilt-glare {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.32), transparent 55%);
+  mix-blend-mode: soft-light;
+}
+.tilt-card[data-tilt="on"] .tilt-glare {
+  opacity: 1;
+}
+
+/* Invoice generator: lists and paragraphs inside the terms editor and preview. */
+.inv-terms ul { list-style: disc; padding-left: 1.3em; margin: 0.25em 0; }
+.inv-terms ol { list-style: decimal; padding-left: 1.3em; margin: 0.25em 0; }
+.inv-terms p, .inv-terms div { margin: 0; }
+
+/* Pages generated from the design export sit under the fixed header. */
+.dz{padding-top:77px}
+/* Site components placed inside a design page keep their own field styles. */
+.dz .dz-native input,
+.dz .dz-native select,
+.dz .dz-native textarea {
+  all: revert-layer;
+}
+/* The design's two-column contact forms stack on phones. */
+@media (max-width: 560px) {
+  .dz form[style*="grid-template-columns"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+
+/* Project screenshots crop to their frame (About page). */
+.dz .dz-shot {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Design pages on phones: the export was laid out for wide screens. These keep
+   its wider pieces inside the screen. */
+@media (max-width: 640px) {
+  /* Feature grids: wide "span 2" cards would add columns past the screen edge. */
+  .dz [style*="grid-column:span 2"],
+  .dz [style*="grid-column:span 3"] {
+    grid-column: auto !important;
+  }
+  /* App development hero: the two phone mockups. */
+  .dz [style*="display:flex;gap:22px;align-items:flex-end"] {
+    zoom: 0.74;
+  }
+  /* SEO "same details everywhere" listing grid. */
+  .dz [style*="display:grid;grid-template-columns:1fr 1fr;gap:8px"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .dz .fx-m {
+    min-width: 0;
+    font-size: 12px !important;
+  }
+  /* Graphic design "ads in every size" row of frames. */
+  .dz [style*="display:flex;align-items:flex-end;justify-content:space-between;gap:10px"] {
+    zoom: 0.56;
+  }
+  /* Logo design hero: sketch and wordmark side by side. */
+  .dz [style*="height:360px;display:flex;align-items:center;justify-content:center;gap:26px"] > * {
+    zoom: 0.62;
+  }
+}
+@media (max-width: 900px) {
+  /* Work page hero: let the text column shrink to the screen. */
+  .dz-work .ghero-g {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
 }

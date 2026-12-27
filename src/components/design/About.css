@@ -1,0 +1,73 @@
+/* Generated from the design export (About). Scoped to .dz-about. */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek-ext */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek-ext */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek-ext */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek-ext */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek-ext */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek-ext */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+/* cyrillic-ext */
+/* cyrillic */
+/* greek */
+/* vietnamese */
+/* latin-ext */
+/* latin */
+
+
+.dz-about{margin:0;background:#FFFFFF}
+.dz-about a{color:#1F4FE0;text-decoration:none}.dz-about a:hover{color:#1639B0}
+@keyframes dz-up{from{opacity:0;transform:translateY(24px)}}
+@keyframes dz-swapin{from{opacity:0;transform:translateY(.3em);filter:blur(10px)}}
+@keyframes dz-bob{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-.06em) rotate(-3deg)}}
+@keyframes dz-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes dz-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes dz-grow{from{transform:scaleY(.15)}}
+.dz-about .up{animation:dz-up .9s cubic-bezier(.2,.8,.2,1) both}.dz-about .d1{animation-delay:.1s}.dz-about .d2{animation-delay:.22s}.dz-about .d3{animation-delay:.34s}
+.dz-about .swap{display:inline-flex;align-items:center;gap:.14em;animation:dz-swapin .75s cubic-bezier(.2,.8,.2,1)}
+.dz-about .tile{display:inline-flex;align-items:center;justify-content:center;width:.9em;height:.9em;border-radius:.22em;background:#FFFFFF;border:1px solid #E4E8F1;box-shadow:0 .14em .32em rgba(10,13,26,.14);transform:rotate(-7deg);animation:dz-bob 5s ease-in-out infinite}
+.dz-about .track{display:flex;gap:12px;width:max-content;animation:dz-marquee 60s linear infinite}.dz-about .track.rev{animation-direction:reverse}
+.dz-about .node{animation:dz-pulse 2.4s ease-in-out infinite}.dz-about .bar{transform-origin:bottom;animation:dz-grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+.dz-about .card{transition:transform .35s,border-color .35s,box-shadow .35s}.dz-about .card:hover{transform:translateY(-4px);border-color:#1F4FE0;box-shadow:0 18px 40px rgba(31,79,224,.10)}
+.dz-about .pill{transition:transform .25s,box-shadow .25s}.dz-about .pill:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(31,79,224,.25)}
+.dz-about .nav a{color:#0A0D1A}.dz-about .nav a:hover,.dz-about .nav a.on{color:#1F4FE0}.dz-about .dk a{color:#C9D5FF}.dz-about .dk a:hover{color:#FFFFFF}
+.dz-about details summary{cursor:pointer;list-style:none}.dz-about details summary::-webkit-details-marker{display:none}.dz-about details[open] .plus{transform:rotate(45deg)}.dz-about .plus{transition:transform .3s}
+.dz-about input,.dz-about textarea,.dz-about select{font:inherit;font-size:16px;color:#0A0D1A;background:#FFFFFF;border:1px solid #DDE2EC;border-radius:14px;padding:14px 16px;width:100%;box-sizing:border-box}.dz-about input:focus,.dz-about textarea:focus{outline:2px solid #1F4FE0;outline-offset:1px}
+@supports (animation-timeline: view()){.dz-about .reveal{animation:dz-up linear both;animation-timeline:view();animation-range:entry 0% cover 26%}}
+.dz-about .mnavbar a.mtop{position:relative}.dz-about .mnav{position:relative}.dz-about .mtrig{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:500 16px var(--font-inter),sans-serif;color:#0A0D1A;padding:26px 0;margin:-26px 0}.dz-about .mtrig:hover,.dz-about .mtrig.on,.dz-about .mnav:hover .mtrig,.dz-about .mnav:focus-within .mtrig{color:#1F4FE0}.dz-about .mchev{transition:transform .3s}.dz-about .mnav:hover .mchev,.dz-about .mnav:focus-within .mchev{transform:rotate(180deg)}.dz-about .mtrig:focus-visible{outline:2px solid #1F4FE0;outline-offset:4px;border-radius:4px}.dz-about .drop{position:absolute;left:-28px;top:calc(100% + 22px);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s,visibility 0s .25s}.dz-about .drop::before{content:'';position:absolute;left:0;right:0;top:-24px;height:24px}.dz-about .mnav:hover .drop,.dz-about .mnav:focus-within .drop{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s}.dz-about .drop-in{width:680px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;padding:24px 28px;background:#FFFFFF;border:1px solid #E9ECF3;border-radius:16px;box-shadow:0 24px 48px rgba(10,13,26,0.08)}.dz-about .dg{display:flex;flex-direction:column;gap:2px}.dz-about .dh{font-family: var(--font-jetbrains), monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:#9AA0B4;margin-bottom:6px;white-space:nowrap}.dz-about .dl{font-size:14.5px;font-weight:500;color:#0A0D1A!important;padding:4px 0;transition:color .15s}.dz-about .dl:hover,.dz-about .dl.on{color:#1F4FE0!important}.dz-about .mmob{display:none;position:relative}.dz-about .mmob summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:12px;border:1px solid #E4E8F1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.dz-about .mmob summary::-webkit-details-marker{display:none}.dz-about .mmob summary span{width:18px;height:2px;background:#0A0D1A;border-radius:2px;transition:transform .25s}.dz-about .mmob[open] summary span:first-child{transform:translateY(4px) rotate(45deg)}.dz-about .mmob[open] summary span:last-child{transform:translateY(-4px) rotate(-45deg)}.dz-about .mmob-p{position:fixed;left:12px;right:12px;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:#FFFFFF;border:1px solid #E4E8F1;border-radius:18px;box-shadow:0 24px 48px rgba(10,13,26,0.12);padding:18px 20px;display:flex;flex-direction:column;gap:16px}.dz-about .mobg{display:flex;flex-direction:column}.dz-about .mobg a{padding:7px 0;font-size:16px;font-weight:500;color:#0A0D1A}.dz-about .mobg a.on{color:#1F4FE0}@media (max-width:860px){.dz-about .mmob{display:block}}@media (prefers-reduced-motion: reduce){.dz-about .up,.dz-about .swap,.dz-about .tile,.dz-about .track,.dz-about .node,.dz-about .bar,.dz-about .reveal{animation:none}}
+@media (max-width:860px){.dz-about .navlinks{display:none!important}}
+
