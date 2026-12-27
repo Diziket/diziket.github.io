@@ -3,8 +3,9 @@ import { AboutPage } from "@/components/design/About";
 import { PageShell } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "About us: the team behind Diziket",
-  description: "Diziket is a remote team of marketers, designers and engineers. We started with a blog in 2020 and now build software, AI and growth for businesses in five countries.",
+  title: "About us: built from an idea, growing with purpose",
+  description:
+    "Diziket started in 2021 with freelance website projects and grew into a remote digital growth and technology agency: websites, apps, marketing, design and AI, from one team.",
   alternates: { canonical: "/about" },
 };
 
