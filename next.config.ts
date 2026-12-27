@@ -9,14 +9,6 @@ const nextConfig: NextConfig = {
   // Cache Components needs a server; the static export builds without it.
   cacheComponents: !staticExport,
   partialPrefetching: !staticExport,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
