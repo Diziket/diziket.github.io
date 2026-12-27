@@ -58,7 +58,7 @@ export function LogoDesignPage() {
             }}
           >
             <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F4FE0" }} />
-            {"LOGO DESIGN · NEW DELHI"}
+            {"LOGO DESIGN"}
           </span>{" "}
           <h1
             className="up d1"
@@ -4105,7 +4105,7 @@ export function LogoDesignPage() {
             <span style={{ fontSize: "15px", lineHeight: "1.6", color: "#5A6178" }}>
               {"Once the logo is done, our design team can carry it across everything."}
             </span>{" "}
-            <div style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
+            <div className="dz-xicons" style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
               <span style={{ display: "flex", gap: "10px" }}>
                 <img
                   src="/design/a7ba5eab3082.svg"

@@ -58,7 +58,7 @@ export function SEOPage() {
             }}
           >
             <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F4FE0" }} />
-            {"SEO & AI SEO · NEW DELHI"}
+            {"SEO & AI SEO"}
           </span>{" "}
           <h1
             className="up d1"
@@ -5247,7 +5247,7 @@ export function SEOPage() {
                       letterSpacing: "-0.02em",
                     }}
                   >
-                    {"Do you work outside Delhi?"}
+                    {"Do you work with businesses anywhere?"}
                   </span>
                 </span>
                 <span className="plus" aria-hidden="true" style={{ transition: "transform .3s", fontSize: "28px", color: "#5A6178" }}>
@@ -5255,7 +5255,7 @@ export function SEOPage() {
                 </span>
               </summary>{" "}
               <p style={{ margin: "14px 0 0", maxWidth: "720px", fontSize: "17px", lineHeight: "1.6", color: "#5A6178" }}>
-                {"Yes. We work across India and abroad, on calls and WhatsApp."}
+                {"Yes. We work remotely, with businesses across India and abroad, on calls and WhatsApp."}
               </p>{" "}
             </details>
             <details className="reveal" style={{ borderBottom: "1px solid #E4E8F1", padding: "24px 0" }}>

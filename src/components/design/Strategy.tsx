@@ -4603,7 +4603,7 @@ export function StrategyPage() {
             <span style={{ fontSize: "15px", lineHeight: "1.6", color: "#5A6178" }}>
               {"If the plan says “stop doing this by hand”, our AI team can build it."}
             </span>{" "}
-            <div style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
+            <div className="dz-xicons" style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
               <span style={{ display: "flex", gap: "10px" }}>
                 <img
                   src="/design/98eaa5abee5b.svg"
@@ -4959,7 +4959,7 @@ export function StrategyPage() {
                       letterSpacing: "-0.02em",
                     }}
                   >
-                    {"Do you work with businesses outside Delhi?"}
+                    {"Do you work with businesses anywhere?"}
                   </span>
                 </span>
                 <span className="plus" aria-hidden="true" style={{ transition: "transform .3s", fontSize: "28px", color: "#5A6178" }}>

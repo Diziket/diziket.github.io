@@ -314,8 +314,9 @@ export function Footer() {
           </div>
 
           <address className="flex flex-col gap-4 not-italic">
-            <span className={LABEL}>WHERE WE ARE</span>
+            <span className={LABEL}>HOW WE WORK</span>
             <span className="font-display text-[26px] leading-[1.15] font-semibold tracking-[-0.03em]">{contact.address}</span>
+            <span className="text-[15px] text-muted">{contact.hours}</span>
             <Clocks />
             <div className="mt-1 flex flex-col gap-1.5 text-[15px]">
               {contact.phones.map((p) => (

@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { contact, site } from "@/lib/content";
+import { contact } from "@/lib/content";
 
-const PHONE_TEL = "+919696315698";
-const PHONE_LABEL = "+91 96963 15698";
+const PHONE_TEL = contact.phones[0].href.replace("tel:", "");
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://diziket.com").replace(/\/$/, "");
 
 /**
@@ -36,12 +35,21 @@ export function ServiceContact({
         <h2 className="dz-contact-title">Let’s talk.</h2>
         <p className="dz-contact-lead">
           {general
-            ? "Tell us about your business and we’ll suggest the right mix of services. We reply fast, any time."
-            : `Tell us about your business and what you need from ${topic ?? service.toLowerCase()}. We reply fast, any time.`}
+            ? `Tell us about your business and we’ll suggest the right mix of services. We reply ${contact.hours}.`
+            : `Tell us about your business and what you need from ${topic ?? service.toLowerCase()}. We reply ${contact.hours}.`}
         </p>
         <div className="dz-contact-lines">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={`tel:${PHONE_TEL}`}>{PHONE_LABEL}</a>
+          {contact.emails.map((e) => (
+            <a key={e} href={`mailto:${e}`}>
+              {e}
+            </a>
+          ))}
+          {contact.phones.map((p) => (
+            <a key={p.href} href={p.href}>
+              {p.label}
+            </a>
+          ))}
+          <span className="dz-contact-hours">{contact.hours}</span>
         </div>
       </div>
 

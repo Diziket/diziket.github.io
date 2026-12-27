@@ -1,6 +1,8 @@
 "use client";
 // Generated from the design export (Contact). Edit the copy here; layout and styles come from the design.
 /* eslint-disable @typescript-eslint/no-explicit-any, @next/next/no-img-element */
+import { contact } from "@/lib/content";
+import { ServicePicker } from "./ServicePicker";
 import { useDC } from "./dc";
 import { Component } from "./Contact.logic";
 import "./Contact.css";
@@ -55,7 +57,7 @@ export function ContactPage() {
               }}
             >
               <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F4FE0" }} />
-              {"CONTACT · NEW DELHI"}
+              {"CONTACT"}
             </span>{" "}
             <h1
               className="up d1"
@@ -89,7 +91,7 @@ export function ContactPage() {
             }}
           >
             <span className="node" style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#22C55E" }} />
-            {"Usually replies within the hour, Mon–Sat, 10 AM–7 PM IST"}
+            {`Usually replies within the hour, ${contact.hours}`}
           </span>{" "}
         </div>{" "}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "16px" }}>
@@ -140,11 +142,10 @@ export function ContactPage() {
               <span style={{ fontSize: "14px", color: "#5A6178" }}>{"Fastest. Usually within the hour."}</span>
             </span>{" "}
             <span style={{ marginTop: "auto", fontSize: "16px", fontWeight: "600", color: "#0F7A63", lineHeight: "1.5" }}>
-              {"+91 969 631 5698"}
+              {contact.phones[0].label}
             </span>
           </a>
-          <a
-            href="tel:+919696315698"
+          <div
             className="card reveal"
             style={{
               textDecoration: "none",
@@ -192,16 +193,17 @@ export function ContactPage() {
               >
                 {"Call us"}
               </span>
-              <span style={{ fontSize: "14px", color: "#5A6178" }}>{"Mon–Sat, 10 AM–7 PM IST"}</span>
+              <span style={{ fontSize: "14px", color: "#5A6178" }}>{contact.hours}</span>
             </span>{" "}
-            <span style={{ marginTop: "auto", fontSize: "16px", fontWeight: "600", color: "#1F4FE0", lineHeight: "1.5" }}>
-              {"+91 969 631 5698"}
-              <br />
-              {"+91 700 775 8360"}
+<span style={{ marginTop: "auto", display: "flex", flexDirection: "column", fontSize: "16px", fontWeight: "600", lineHeight: "1.5" }}>
+              {contact.phones.map((x) => (
+                <a key={x.href} href={x.href} style={{ color: "#1F4FE0", textDecoration: "none", width: "fit-content" }}>
+                  {x.label}
+                </a>
+              ))}
             </span>
-          </a>
-          <a
-            href="mailto:support@diziket.com"
+          </div>
+          <div
             className="card reveal"
             style={{
               textDecoration: "none",
@@ -252,10 +254,14 @@ export function ContactPage() {
               </span>
               <span style={{ fontSize: "14px", color: "#5A6178" }}>{"Replies within one working day."}</span>
             </span>{" "}
-            <span style={{ marginTop: "auto", fontSize: "16px", fontWeight: "600", color: "#1F4FE0", lineHeight: "1.5" }}>
-              {"support@diziket.com"}
+<span style={{ marginTop: "auto", display: "flex", flexDirection: "column", fontSize: "16px", fontWeight: "600", lineHeight: "1.5" }}>
+              {contact.emails.map((e) => ({ href: `mailto:${e}`, label: e })).map((x) => (
+                <a key={x.href} href={x.href} style={{ color: "#1F4FE0", textDecoration: "none", width: "fit-content" }}>
+                  {x.label}
+                </a>
+              ))}
             </span>
-          </a>
+          </div>
           <a
             href="#form"
             className="card reveal"
@@ -373,15 +379,27 @@ export function ContactPage() {
               {"Let’s talk."}
             </h2>{" "}
             <p style={{ margin: "0", maxWidth: "420px", fontSize: "18px", lineHeight: "1.6", color: "#A3ABCF" }}>
-              {"Tell us what you do and where. A senior person replies within one working day, usually much sooner."}
+              {"Tell us what you do. A senior person replies within one working day, usually much sooner."}
             </p>{" "}
             <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "17px" }}>
-              <a target="_blank" rel="noopener noreferrer" href="https://wa.me/919696315698" style={{ color: "#4ADE80" }}>
-                {"WhatsApp +91 969 631 5698"}
+              <a target="_blank" rel="noopener noreferrer" href={contact.whatsapp} style={{ color: "#4ADE80" }}>
+                {`WhatsApp ${contact.phones[0].label}`}
               </a>
-              <a href="mailto:support@diziket.com">{"support@diziket.com"}</a>
-              <span style={{ color: "#FFFFFF" }}>{"+91 969 631 5698 · +91 700 775 8360"}</span>
-              <span style={{ color: "#A3ABCF" }}>{"Rohini, New Delhi – 110085 · Mon–Sat, 10 AM–7 PM IST"}</span>
+              <span style={{ display: "flex", flexWrap: "wrap", columnGap: "14px" }}>
+                {contact.emails.map((e) => (
+                  <a key={e} href={`mailto:${e}`}>
+                    {e}
+                  </a>
+                ))}
+              </span>
+              <span style={{ display: "flex", flexWrap: "wrap", columnGap: "14px" }}>
+                {contact.phones.map((x) => (
+                  <a key={x.href} href={x.href} style={{ color: "#FFFFFF" }}>
+                    {x.label}
+                  </a>
+                ))}
+              </span>
+              <span style={{ color: "#A3ABCF" }}>{`We work remotely · ${contact.hours}`}</span>
             </div>{" "}
           </div>{" "}
           <form
@@ -401,44 +419,30 @@ export function ContactPage() {
           >
             {" "}
             <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
-              {"Full name"}
+              <span>
+                {"Full name"} <span aria-hidden="true">*</span>
+              </span>
               <input type="text" name="name" autoComplete="name" required />
             </label>{" "}
             <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
-              {"Email"}
+              <span>
+                {"Email"} <span aria-hidden="true">*</span>
+              </span>
               <input type="email" name="email" autoComplete="email" required />
             </label>{" "}
             <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
-              {"Phone (optional)"}
-              <input type="tel" name="phone" autoComplete="tel" placeholder="+91" />
+              <span>
+                {"Phone / WhatsApp"} <span aria-hidden="true">*</span>
+              </span>
+              <input type="tel" name="phone" autoComplete="tel" placeholder="+91" required />
             </label>{" "}
             <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
-              {"Business and city"}
-              <input type="text" name="business" />
+              <span>
+                {"Business name"} <span aria-hidden="true">*</span>
+              </span>
+              <input type="text" name="business" autoComplete="organization" required />
             </label>{" "}
-            <label
-              style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}
-            >
-              {"What do you need?"}
-              <select name="service" defaultValue={"Not sure yet"}>
-                <option>{"New website"}</option>
-                <option>{"Website redesign"}</option>
-                <option>{"App development"}</option>
-                <option>{"UI/UX design"}</option>
-                <option>{"AI & automation"}</option>
-                <option>{"Digital strategy & consulting"}</option>
-                <option>{"Google Ads (SEM & PPC)"}</option>
-                <option>{"SEO & AI SEO"}</option>
-                <option>{"Social media management"}</option>
-                <option>{"Social media marketing"}</option>
-                <option>{"Email marketing"}</option>
-                <option>{"Graphic design"}</option>
-                <option>{"Logo design"}</option>
-                <option>{"Content writing"}</option>
-                <option>{"Free website audit"}</option>
-                <option>{"Not sure yet"}</option>
-              </select>
-            </label>{" "}
+            <ServicePicker />{" "}
             <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
               {"Budget"}
               <select name="budget" defaultValue={"Not sure yet"}>
@@ -756,142 +760,51 @@ export function ContactPage() {
             background: "#FFFFFF",
             border: "1px solid #E4E8F1",
             borderRadius: "28px",
-            overflow: "hidden",
+            padding: "28px",
             display: "flex",
             flexDirection: "column",
+            gap: "14px",
           }}
         >
-          {" "}
-          <div style={{ position: "relative", height: "260px", background: "#F1EEE8" }}>
-            <svg viewBox="0 0 400 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect x="14" y="98" width="40" height="30" rx="6" fill="#E3E8DE" />
-              <rect x="110" y="100" width="60" height="34" rx="6" fill="#E6E3F2" />
-              <rect x="200" y="112" width="46" height="28" rx="6" fill="#E3E8DE" />
-              <rect x="300" y="100" width="70" height="40" rx="6" fill="#EDE7DD" />
-              <rect x="20" y="216" width="70" height="40" rx="6" fill="#EDE7DD" />
-              <rect x="120" y="214" width="50" height="50" rx="6" fill="#D8EAD5" />
-              <rect x="290" y="220" width="80" height="46" rx="6" fill="#E6E3F2" />
-              <path d="M-10 80 C120 70 220 110 420 90" stroke="#FFFFFF" strokeWidth="10" fill="none" strokeLinecap="round" />
-              <path d="M60 -10 C80 90 70 180 100 290" stroke="#FFFFFF" strokeWidth="8" fill="none" strokeLinecap="round" />
-              <path d="M260 -10 C250 100 280 190 270 290" stroke="#FFFFFF" strokeWidth="8" fill="none" strokeLinecap="round" />
-              <path d="M-10 200 C140 190 260 220 420 200" stroke="#FFFFFF" strokeWidth="6" fill="none" strokeLinecap="round" />
-              <path d="M150 0 L190 290" stroke="#FFFFFF" strokeWidth="4" fill="none" strokeLinecap="round" />
-              <path d="M330 0 L360 290" stroke="#FFFFFF" strokeWidth="4" fill="none" strokeLinecap="round" />
-              <path d="M0 140 L420 150" stroke="#FFFFFF" strokeWidth="4" fill="none" strokeLinecap="round" />
-            </svg>{" "}
-            <span
-              style={{
-                position: "absolute",
-                left: "50%",
-                top: "46%",
-                transform: "translate(-50%, -100%)",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-              }}
+          <span style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: "13px", letterSpacing: "0.14em", color: "#1F4FE0" }}>
+            {"HOW WE WORK"}
+          </span>
+          <span style={{ fontFamily: "var(--font-inter-tight), sans-serif", fontWeight: "600", fontSize: "28px", letterSpacing: "-0.03em" }}>
+            {"We work remotely"}
+          </span>
+          <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#5A6178" }}>
+            {"One team, online. We meet on video calls, phone or WhatsApp, wherever you are."}
+          </span>
+          <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "15px", color: "#0A0D1A", fontWeight: "500" }}>
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="#1F4FE0"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              style={{ flex: "none" }}
             >
-              <span
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  background: "#0A0D1A",
-                  color: "#FFFFFF",
-                  fontSize: "13px",
-                  fontWeight: "600",
-                  padding: "8px 12px",
-                  borderRadius: "12px",
-                  whiteSpace: "nowrap",
-                  boxShadow: "0 10px 24px rgba(10,13,26,0.25)",
-                }}
-              >
-                {"Diziket · Rohini"}
-              </span>
-              <span style={{ width: "2px", height: "14px", background: "#0A0D1A" }} />
-              <span
-                className="node"
-                style={{
-                  width: "14px",
-                  height: "14px",
-                  borderRadius: "50%",
-                  background: "#1F4FE0",
-                  border: "3px solid #FFFFFF",
-                  boxShadow: "0 0 0 6px rgba(31,79,224,0.2)",
-                }}
-              />
-            </span>{" "}
-            <span
-              style={{
-                position: "absolute",
-                left: "14px",
-                bottom: "12px",
-                fontSize: "11px",
-                color: "#8A90A6",
-                background: "rgba(255,255,255,0.85)",
-                borderRadius: "6px",
-                padding: "3px 8px",
-              }}
-            >
-              {"Map illustration"}
-            </span>
-          </div>{" "}
-          <div style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "12px" }}>
-            {" "}
-            <span style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: "13px", letterSpacing: "0.14em", color: "#1F4FE0" }}>
-              {"VISIT"}
-            </span>
-            <span
-              style={{ fontFamily: "var(--font-inter-tight), sans-serif", fontWeight: "600", fontSize: "28px", letterSpacing: "-0.03em" }}
-            >
-              {"Rohini, New Delhi – 110085"}
-            </span>{" "}
-            <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "15px", color: "#5A6178" }}>
-              <svg
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                fill="none"
-                stroke="#5A6178"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                style={{ flex: "none" }}
-              >
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-              </svg>
-              {"Mon–Sat, 10 AM–7 PM IST · by appointment"}
-            </span>{" "}
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://www.google.com/maps/search/?api=1&query=Rohini%2C+New+Delhi+110085"
-              style={{
-                alignSelf: "flex-start",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                fontSize: "15px",
-                fontWeight: "600",
-                color: "#1F4FE0",
-                textDecoration: "none",
-                border: "1px solid #DCE4FB",
-                background: "#F4F7FF",
-                borderRadius: "999px",
-                padding: "10px 16px",
-              }}
-            >
-              <img
-                src="/design/f7debd0f93e5.svg"
-                alt=""
-                width="16"
-                height="16"
-                style={{ width: "16px", height: "16px", display: "block", flex: "none" }}
-              />
-              {"Open in Google Maps"}
-            </a>{" "}
-          </div>{" "}
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            {contact.hours}
+          </span>
+          <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginTop: "6px", paddingTop: "16px", borderTop: "1px solid #E4E8F1", fontSize: "15px", fontWeight: "600" }}>
+            {contact.phones.map((x) => (
+              <a key={x.href} href={x.href} style={{ color: "#1F4FE0", textDecoration: "none", width: "fit-content" }}>
+                {x.label}
+              </a>
+            ))}
+            {contact.emails.map((e) => (
+              <a key={e} href={`mailto:${e}`} style={{ color: "#1F4FE0", textDecoration: "none", width: "fit-content" }}>
+                {e}
+              </a>
+            ))}
+          </div>
         </div>{" "}
         <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           {" "}
@@ -1209,7 +1122,7 @@ export function ContactPage() {
                       letterSpacing: "-0.02em",
                     }}
                   >
-                    {"Do you work outside Delhi?"}
+                    {"Do you work with businesses anywhere?"}
                   </span>
                 </span>
                 <span className="plus" aria-hidden="true" style={{ transition: "transform .3s", fontSize: "28px", color: "#5A6178" }}>
@@ -1217,7 +1130,7 @@ export function ContactPage() {
                 </span>
               </summary>{" "}
               <p style={{ margin: "14px 0 0", maxWidth: "720px", fontSize: "17px", lineHeight: "1.6", color: "#5A6178" }}>
-                {"Yes. We work with businesses across India and abroad, mostly over calls and WhatsApp."}
+                {"Yes. We work remotely, with businesses across India and abroad, mostly over calls and WhatsApp."}
               </p>{" "}
             </details>
             <details className="reveal" style={{ borderBottom: "1px solid #E4E8F1", padding: "24px 0" }}>
@@ -1260,7 +1173,7 @@ export function ContactPage() {
                 </span>
               </summary>{" "}
               <p style={{ margin: "14px 0 0", maxWidth: "720px", fontSize: "17px", lineHeight: "1.6", color: "#5A6178" }}>
-                {"Yes, in Rohini, New Delhi – 110085, by appointment. Message us first so the right person is there."}
+                {`We work remotely, so we meet on a video call, a phone call or WhatsApp, usually ${contact.hours}. Message us and we’ll set a time that suits you.`}
               </p>{" "}
             </details>
             <details className="reveal" style={{ borderBottom: "1px solid #E4E8F1", padding: "24px 0" }}>

@@ -75,7 +75,7 @@ export function WebsitesPage() {
               }}
             >
               <span className="node" style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#1F4FE0" }} />
-              {"WEBSITE DESIGN & DEVELOPMENT · NEW DELHI"}
+              {"WEBSITE DESIGN & DEVELOPMENT"}
             </span>{" "}
             <h1
               className="up d1"

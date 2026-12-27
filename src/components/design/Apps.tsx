@@ -58,7 +58,7 @@ export function AppsPage() {
             }}
           >
             <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F4FE0" }} />
-            {"APP DEVELOPMENT · NEW DELHI"}
+            {"APP DEVELOPMENT"}
           </span>{" "}
           <h1
             className="up d1"

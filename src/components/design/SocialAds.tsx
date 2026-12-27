@@ -58,7 +58,7 @@ export function SocialAdsPage() {
             }}
           >
             <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F4FE0" }} />
-            {"SOCIAL MEDIA MARKETING · NEW DELHI"}
+            {"SOCIAL MEDIA MARKETING"}
           </span>{" "}
           <h1
             className="up d1"
@@ -4424,7 +4424,7 @@ export function SocialAdsPage() {
             <span style={{ fontSize: "15px", lineHeight: "1.6", color: "#5A6178" }}>
               {"Pair ads with regular posts, so people who click see a brand they can trust."}
             </span>{" "}
-            <div style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
+            <div className="dz-xicons" style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
               <span style={{ display: "flex", gap: "10px" }}>
                 <img
                   src="/design/a7ba5eab3082.svg"

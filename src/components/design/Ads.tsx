@@ -637,7 +637,7 @@ export function AdsPage() {
                       padding: "6px 12px",
                     }}
                   >
-                    {"📞 Call +91 969 631 5698"}
+                    {"📞 Call +91 96963 15698"}
                   </span>
                 </div>
               </div>
@@ -4550,7 +4550,7 @@ export function AdsPage() {
             <span style={{ fontSize: "15px", lineHeight: "1.6", color: "#5A6178" }}>
               {"Ads bring calls now. SEO keeps them coming when you pause the budget."}
             </span>{" "}
-            <div style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
+            <div className="dz-xicons" style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
               <span style={{ display: "flex", gap: "10px" }}>
                 <img
                   src="/design/dd5042457f3e.svg"

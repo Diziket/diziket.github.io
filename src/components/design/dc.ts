@@ -66,7 +66,7 @@ export async function sendContact(e: FormEvent<HTMLFormElement>, page: DCLogic) 
         email: get("email"),
         phone: get("phone"),
         company: get("business") || get("company"),
-        service: get("service"),
+        service: [get("area"), get("service")].filter(Boolean).join(" › "),
         budget: get("budget"),
         message,
         website: get("website"),

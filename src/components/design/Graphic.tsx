@@ -58,7 +58,7 @@ export function GraphicPage() {
             }}
           >
             <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F4FE0" }} />
-            {"GRAPHIC DESIGN · NEW DELHI"}
+            {"GRAPHIC DESIGN"}
           </span>{" "}
           <h1
             className="up d1"
@@ -628,7 +628,7 @@ export function GraphicPage() {
                         letterSpacing: "0.02em",
                       }}
                     >
-                      {"+91 969 631 5698"}
+                      {"+91 96963 15698"}
                       <span>{"riya@halfmoon.coffee"}</span>
                       <span>{"Hauz Khas Village, New Delhi"}</span>
                     </span>{" "}
@@ -4845,7 +4845,7 @@ export function GraphicPage() {
             <span style={{ fontSize: "15px", lineHeight: "1.6", color: "#5A6178" }}>
               {"Everything looks better on a strong logo. We design that too."}
             </span>{" "}
-            <div style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
+            <div className="dz-xicons" style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: "16px" }}>
                 <svg viewBox="0 0 100 100" width="46" height="46" aria-hidden="true" style={{ display: "block", flex: "none" }}>
                   <circle cx="50" cy="50" r="44" fill="none" stroke="#1C1F1B" strokeWidth="7" />

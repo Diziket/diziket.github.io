@@ -58,7 +58,7 @@ export function ServicesPage() {
             }}
           >
             <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F4FE0" }} />
-            {"SERVICES · NEW DELHI"}
+            {"SERVICES"}
           </span>{" "}
           <h1
             className="up d1"
@@ -76,7 +76,7 @@ export function ServicesPage() {
           </h1>{" "}
           <p className="up d2" style={{ margin: "0", maxWidth: "520px", fontSize: "19px", lineHeight: "1.6", color: "#5A6178" }}>
             {
-              "Websites, apps, search, social, design and AI, from one team in Rohini. Pick one service, or let us put the right mix together."
+              "Websites, apps, search, social, design and AI, from one team. Pick one service, or let us put the right mix together."
             }
           </p>{" "}
           <div className="up d3 dz-btns" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
@@ -176,7 +176,7 @@ export function ServicesPage() {
               </span>
               <span style={{ fontSize: "12px", color: "#8A90A6" }}>{"Pick a goal"}</span>
             </div>{" "}
-            <div role="tablist" aria-label="Goals" style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+            <div role="tablist" aria-label="Goals" className="dz-goals" style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               {" "}
               {(v.sv.goals || []).map((g: any, i_g: number) => (
                 <Fragment key={i_g}>

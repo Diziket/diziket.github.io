@@ -58,7 +58,7 @@ export function SocialPage() {
             }}
           >
             <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F4FE0" }} />
-            {"SOCIAL MEDIA MANAGEMENT · NEW DELHI"}
+            {"SOCIAL MEDIA MANAGEMENT"}
           </span>{" "}
           <h1
             className="up d1"
@@ -5529,7 +5529,7 @@ export function SocialPage() {
             <span style={{ fontSize: "15px", lineHeight: "1.6", color: "#5A6178" }}>
               {"Organic posts build trust. Ads put them in front of new people in your city."}
             </span>{" "}
-            <div style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
+            <div className="dz-xicons" style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
               <span style={{ display: "flex", gap: "10px" }}>
                 <img
                   src="/design/059840289720.svg"

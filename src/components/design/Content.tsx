@@ -58,7 +58,7 @@ export function ContentPage() {
             }}
           >
             <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#1F4FE0" }} />
-            {"CONTENT WRITING · NEW DELHI"}
+            {"CONTENT WRITING"}
           </span>{" "}
           <h1
             className="up d1"
@@ -3898,7 +3898,7 @@ export function ContentPage() {
             <span style={{ fontSize: "15px", lineHeight: "1.6", color: "#5A6178" }}>
               {"Good writing gets found faster when the site behind it is set up for Google and AI."}
             </span>{" "}
-            <div style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
+            <div className="dz-xicons" style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "120px" }}>
               <span style={{ display: "flex", gap: "10px" }}>
                 <img
                   src="/design/dd5042457f3e.svg"

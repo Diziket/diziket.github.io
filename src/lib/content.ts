@@ -5,7 +5,7 @@
 export const site = {
   name: "Diziket",
   email: "hello@diziket.com",
-  phone: "+91 969 631 5698",
+  phone: "+91 96963 15698",
   countriesServed: "5",
   copyrightYear: 2026,
   /** Google Maps link for the Google Reviews badge. For now a Maps search for "Diziket";
@@ -96,9 +96,12 @@ export const legalLinks = [
 export const contact = {
   address: "We work remotely",
   phones: [
-    { label: "+91 969 631 5698", href: "tel:+919696315698" },
+    { label: "+91 96963 15698", href: "tel:+919696315698" },
+    { label: "+91 73176 11911", href: "tel:+917317611911" },
     { label: "+44 7454 700914", href: "tel:+447454700914" },
   ],
+  /** Usual working hours (we work remotely, so no address is shown anywhere). */
+  hours: "Mon–Sat, 10 AM–7 PM IST",
   emails: ["hello@diziket.com", "support@diziket.com"],
   /** WhatsApp chat link ("Text us" on the report). Confirm this number uses WhatsApp. */
   whatsapp: "https://wa.me/919696315698",

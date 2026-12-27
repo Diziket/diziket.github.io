@@ -916,11 +916,27 @@ html[data-grounded] .bg-dots-dark[data-ground-off] {
   .dz .dz-proto > span {
     display: none !important;
   }
-  /* App page "Design only?" card: no stretched empty area around the icons. */
-  .dz .dz-donly {
+  /* Cross-sell cards ("Need it built?", "Pair it with SEO"...): the icon row
+     sits close under the text instead of in a 120px empty band. */
+  .dz .dz-donly,
+  .dz .dz-xicons {
+    justify-content: flex-start !important;
     flex: none !important;
     min-height: 0 !important;
     padding: 8px 0;
+  }
+  /* Services "What do you need?" goals: two per row instead of one per line. */
+  .dz .dz-goals {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    gap: 8px !important;
+  }
+  .dz .dz-goals > .fchip {
+    font-size: 13px;
+    line-height: 1.25;
+    padding: 9px 10px;
+    border-radius: 14px;
+    text-align: center;
   }
   /* Feature cards size to their own content (desktop rows match heights). */
   .dz .fx-grid {
@@ -1052,6 +1068,12 @@ html[data-grounded] .bg-dots-dark[data-ground-off] {
 }
 .dz .dz-contact-lines a:hover {
   color: #8fa9ff;
+}
+.dz .dz-contact-lines .dz-contact-hours {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #a3abcf;
 }
 .dz .dz-contact-card {
   position: relative;

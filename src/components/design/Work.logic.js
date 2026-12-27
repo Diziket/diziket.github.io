@@ -364,7 +364,7 @@ export class Component extends DCLogic {
             ctx.fillText("HQ", h[0] - 18, h[1] - 8);
             ctx.font = "600 13px Inter, sans-serif";
             ctx.fillStyle = "#0A0D1A";
-            ctx.fillText("Diziket · Delhi", h[0] - 18, h[1] + 8);
+            ctx.fillText("Diziket", h[0] - 18, h[1] + 8);
             ctx.textAlign = "left";
           }
           if (!reduce) this.gRaf = requestAnimationFrame(frame);
