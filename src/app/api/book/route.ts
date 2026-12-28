@@ -59,7 +59,7 @@ ${d.notes ? `<p style="white-space:pre-wrap;background:#f4f6fb;border-radius:12p
 <p><a href="${googleCalendarLink(d.date, d.time, `Call: ${d.name}${d.business ? ` (${d.business})` : ""}`, `${d.phone}\n${d.email}\n${d.topic}\n${d.notes}`)}">Add to Google Calendar</a></p>`);
 
   try {
-    await sendMail({ to: TEAM_EMAILS, subject: `Call booked: ${d.name} – ${when}`, html: team, replyTo: d.email });
+    await sendMail({ to: TEAM_EMAILS, subject: `Call booked: ${d.name} – ${when}`, html: team, replyTo: d.email, fromName: `${d.name} via Diziket` });
   } catch (e) {
     console.error("[book] team email failed", e);
     return json(502, { error: "send_failed" });

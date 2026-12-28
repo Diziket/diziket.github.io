@@ -24,7 +24,13 @@ export const TEAM_EMAILS = (env("LEAD_ALERT_EMAIL") ?? "teamdiziket@gmail.com, h
   .filter(Boolean);
 
 /** The sender. With SMTP it must be the mailbox itself, or Hostinger refuses the message. */
-const FROM = SMTP.pass ? `Diziket <${SMTP.user}>` : (env("REPORT_FROM_EMAIL") ?? "Diziket <hello@diziket.com>");
+const FROM_ADDRESS = SMTP.pass ? SMTP.user : (env("REPORT_FROM_EMAIL")?.match(/<([^>]+)>/)?.[1] ?? env("REPORT_FROM_EMAIL") ?? "hello@diziket.com");
+
+/** "Name <address>", with the display name made safe for a mail header. */
+function from(name = "Diziket"): string {
+  const clean = name.replace(/["<>\\\r\n]/g, "").trim().slice(0, 60) || "Diziket";
+  return `"${clean}" <${FROM_ADDRESS}>`;
+}
 
 /** Where client replies go. */
 export const REPLY_TO = SMTP.pass ? SMTP.user : "hello@diziket.com";
@@ -47,6 +53,11 @@ export type Mail = {
   subject: string;
   html: string;
   replyTo?: string;
+  /**
+   * Sender name to show, e.g. "Rahul Sharma via Diziket". The address is always
+   * our mailbox: mail servers refuse or spam-folder mail "from" someone else's address.
+   */
+  fromName?: string;
   /** A calendar invite, attached as an .ics file. */
   ics?: { filename: string; content: string };
 };
@@ -55,7 +66,7 @@ export async function sendMail(m: Mail): Promise<void> {
   const to = Array.isArray(m.to) ? m.to : [m.to];
   if (SMTP.pass) {
     await transport().sendMail({
-      from: FROM,
+      from: from(m.fromName),
       to,
       subject: m.subject,
       html: m.html,
@@ -69,7 +80,7 @@ export async function sendMail(m: Mail): Promise<void> {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: FROM,
+        from: from(m.fromName),
         to,
         subject: m.subject,
         html: m.html,

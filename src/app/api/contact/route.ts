@@ -48,7 +48,7 @@ ${rowsTable([
 <p style="white-space:pre-wrap;background:#f4f6fb;border-radius:12px;padding:14px 16px">${esc(data.message)}</p>`);
 
   try {
-    await sendMail({ to: TEAM_EMAILS, subject: `Website enquiry: ${data.name}${service ? ` (${service})` : ""}`, html: team, replyTo: data.email });
+    await sendMail({ to: TEAM_EMAILS, subject: `Website enquiry: ${data.name}${service ? ` (${service})` : ""}`, html: team, replyTo: data.email, fromName: `${data.name} via Diziket` });
   } catch (e) {
     console.error("[contact] team email failed", e);
     return json(502, { error: "send_failed" });
