@@ -83,11 +83,13 @@ export function Footer() {
       if (w) mark.style.fontSize = `${(100 * row.clientWidth) / w}px`;
     };
     const pin = () => {
-      // Sticky at the bottom so the page lifts off it. A footer taller than the
-      // window (phones) sticks with a negative offset: its top shows first,
-      // then the rest scrolls in as usual.
-      ft.style.bottom = `${Math.min(0, window.innerHeight - ft.offsetHeight)}px`;
-      ft.classList.add("is-pinned");
+      // Sticky at the bottom so the page lifts off it, but only while the whole
+      // footer fits the window. A taller footer (phones) can't be revealed from
+      // underneath: its top, with the big words, would stay hidden behind the
+      // page and then scroll off. There it simply scrolls in, letters rising.
+      const fits = ft.offsetHeight <= window.innerHeight;
+      ft.style.bottom = fits ? "0px" : "";
+      ft.classList.toggle("is-pinned", fits);
     };
     // Reveal progress, 0 to 1, as the big words scroll into view (not the whole
     // footer, which can be taller than the screen on phones).
@@ -168,7 +170,8 @@ export function Footer() {
               {site.email}
             </a>
             <a
-              href={`mailto:${site.email}?subject=${encodeURIComponent("Book a call")}`}
+              href="/contact"
+              data-book-call
               className="group inline-flex w-fit items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[14px] sm:px-5 sm:py-3 sm:text-[15px] font-medium text-white transition-colors hover:bg-brand"
             >
               Book a free call

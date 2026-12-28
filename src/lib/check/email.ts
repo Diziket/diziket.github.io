@@ -1,29 +1,14 @@
 import "server-only";
 import type { CheckRecord } from "./types";
-import { EMAIL, KEYS } from "./config";
+import { esc, REPLY_TO, sendMail, TEAM_EMAILS } from "@/lib/mailer";
 import { contact, site } from "@/lib/content";
 
-// Emails via Resend: the report link to the visitor, and a lead alert to the team.
-// Skipped (logged) when RESEND_API_KEY isn't set.
+// The report link to the visitor, and a lead alert to the team (see lib/mailer).
 
-export const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+export { canEmail, esc } from "@/lib/mailer";
 
-/** True when emails can actually be sent (RESEND_API_KEY is set). */
-export const canEmail = () => Boolean(KEYS.resend);
-
-export async function send(to: string, subject: string, html: string, replyTo?: string): Promise<void> {
-  if (!KEYS.resend) {
-    console.info(`[check] RESEND_API_KEY not set; would email "${subject}"`);
-    return;
-  }
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${KEYS.resend}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: EMAIL.from, to: [to], subject, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (!res.ok) throw new Error(`Resend returned ${res.status}`);
+export async function send(to: string | string[], subject: string, html: string, replyTo?: string): Promise<void> {
+  await sendMail({ to, subject, html, replyTo });
 }
 
 function headline(rec: CheckRecord): string {
@@ -49,14 +34,14 @@ export async function sendReport(rec: CheckRecord, email: string, reportUrl: str
       <p style="color:#5a6178;font-size:13px">A snapshot, not a guarantee. Results change by day, device and location.</p>
       <p>The ${esc(site.name)} team</p>
     </div>`,
-    EMAIL.leadAlertTo,
+    REPLY_TO,
   );
 }
 
 export async function sendLeadAlert(rec: CheckRecord, email: string, reportUrl: string): Promise<void> {
   const i = rec.input;
   await send(
-    EMAIL.leadAlertTo,
+    TEAM_EMAILS,
     `New visibility check lead: ${i.business} (${i.city})`,
     `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5">
       <p><strong>${esc(i.business)}</strong>, ${esc(i.category)}, ${esc(i.city)}, ${esc(i.country)}${i.website ? `, ${esc(i.website)}` : ""}</p>

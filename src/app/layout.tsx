@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { BookCall } from "@/components/BookCall";
 import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
@@ -66,7 +67,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       {/* Browser extensions (e.g. Grammarly) add attributes to <body> before
           React loads; ignore those attribute differences. */}
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        <BookCall />
+      </body>
     </html>
   );
 }
